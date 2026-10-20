@@ -23,6 +23,7 @@ import {
   siPostman,
   siPydantic,
   siPython,
+  siPytorch,
   siScikitlearn,
   siStreamlit,
   siTensorflow,
@@ -91,6 +92,7 @@ const groups: ToolGroup[] = [
   {
     label: 'Machine Learning & Data',
     tools: [
+      { name: 'PyTorch', icon: siPytorch },
       { name: 'scikit-learn', icon: siScikitlearn },
       { name: 'XGBoost', img: xgboostImg },
       { name: 'Optuna', icon: siOptuna },

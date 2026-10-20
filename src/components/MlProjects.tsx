@@ -60,6 +60,29 @@ const projects: MlProject[] = [
       },
     ],
   },
+  {
+    name: 'Car Damage Detection',
+    subtitle: 'Computer vision · six-class image classifier',
+    img: `${base}projects/ml-car-damage.webp`,
+    alt: 'Streamlit app classifying a photo of a car with a broken front bumper as Front Breakage',
+    points: [
+      'Tells an inspector which end of the car a photo shows, and whether it is normal, broken or crushed.',
+      'Only 2,300 labelled images. Two networks trained from scratch stalled near 57%, and regularisation barely moved them.',
+      'Transfer learning fixed it: a fine-tuned ResNet50, tuned with Optuna, scores 80.3% on a held-out test set against a brief of 75%.',
+      'Judged on the costly error too: it catches 86% of damaged cars, and the write-up names crushed fronts as its weak spot.',
+    ],
+    tryThis: 'Pick front-breakage.jpg, then front-crushed.jpg, and watch the confidence drop from 100% to 42%.',
+    stack: ['PyTorch', 'ResNet50', 'Optuna', 'FastAPI'],
+    links: [
+      { label: 'Live demo', href: 'https://car-damage-detection-jwc.streamlit.app/' },
+      { label: 'API docs', href: 'https://car-damage-api.srv1818955.hstgr.cloud/docs' },
+      { label: 'Code', href: 'https://github.com/johnwilfredd-curimo/car-damage-detection' },
+      {
+        label: 'Notebook',
+        href: 'https://nbviewer.org/github/johnwilfredd-curimo/car-damage-detection/blob/main/notebooks/car_damage_detection.ipynb',
+      },
+    ],
+  },
 ]
 
 export function MlProjects() {
@@ -73,7 +96,7 @@ export function MlProjects() {
       </div>
 
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
-        Both are served two ways over one shared prediction module: a Streamlit app for people, a FastAPI
+        All three are served two ways over one shared prediction module: a Streamlit app for people, a FastAPI
         service for software, with a committed Postman suite covering the response contract and its
         validation failures.
       </p>
@@ -144,7 +167,7 @@ export function MlProjects() {
       </div>
 
       <p className="mt-8 text-xs italic text-muted">
-        Rebuilds of two Codebasics course capstones. The brief and dataset are the course&rsquo;s; the
+        Rebuilds of three Codebasics course capstones. The brief and dataset are the course&rsquo;s; the
         lifecycle structure, analysis, serving layer, API, tests and deployment are mine. Self-directed
         learning projects, not commissioned client work. The live demos sleep when idle and may take a
         moment to wake.
