@@ -83,6 +83,29 @@ const projects: MlProject[] = [
       },
     ],
   },
+  {
+    name: 'Home Buying Q&A',
+    subtitle: 'Generative AI · retrieval-augmented generation',
+    img: `${base}projects/ml-rag.webp`,
+    alt: 'Streamlit app answering when a Closing Disclosure must arrive, with four cited CFPB source pages',
+    points: [
+      'Answers home-buying and mortgage questions only from 12 public CFPB guides, and names the page each answer came from.',
+      'Sources come from what was actually retrieved, not from the model’s text, so it cannot cite a page it never read.',
+      'Measured on 42 questions written in advance: the answering page is found for 30 of 35, and a larger model grades the answers 0.87 of 1.',
+      'Refuses all 7 off-topic questions, including near misses like today’s rates and a named bank’s fees, rather than guessing.',
+    ],
+    tryThis: 'Ask when the Closing Disclosure must arrive, then ask for today’s 30-year mortgage rate. The first cites its pages; the second is refused.',
+    stack: ['LangChain', 'Chroma', 'Groq', 'FastAPI'],
+    links: [
+      { label: 'Live demo', href: 'https://real-estate-rag-jwc.streamlit.app/' },
+      { label: 'API docs', href: 'https://rag-api.srv1818955.hstgr.cloud/docs' },
+      { label: 'Code', href: 'https://github.com/johnwilfredd-curimo/real-estate-rag-assistant' },
+      {
+        label: 'Notebook',
+        href: 'https://nbviewer.org/github/johnwilfredd-curimo/real-estate-rag-assistant/blob/main/notebooks/real_estate_rag.ipynb',
+      },
+    ],
+  },
 ]
 
 export function MlProjects() {
@@ -90,13 +113,13 @@ export function MlProjects() {
     <section id="ml" className="mt-20 scroll-mt-24">
       <div className="flex items-center gap-6">
         <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-olive">
-          Machine Learning Projects
+          Machine Learning &amp; Generative AI Projects
         </h3>
         <div className="h-px flex-1 bg-line" />
       </div>
 
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
-        All three are served two ways over one shared prediction module: a Streamlit app for people, a FastAPI
+        All four are served two ways over one shared module: a Streamlit app for people, a FastAPI
         service for software, with a committed Postman suite covering the response contract and its
         validation failures.
       </p>
@@ -167,8 +190,10 @@ export function MlProjects() {
       </div>
 
       <p className="mt-8 text-xs italic text-muted">
-        Rebuilds of three Codebasics course capstones. The brief and dataset are the course&rsquo;s; the
-        lifecycle structure, analysis, serving layer, API, tests and deployment are mine. Self-directed
+        Rebuilds of four Codebasics course projects. The briefs and the three ML datasets are the
+        course&rsquo;s; the Q&amp;A assistant uses public CFPB guides in place of the course&rsquo;s
+        articles. The lifecycle structure, analysis, evaluation, serving layer, API, tests and deployment
+        are mine. Self-directed
         learning projects, not commissioned client work. The live demos sleep when idle and may take a
         moment to wake.
       </p>

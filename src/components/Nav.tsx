@@ -3,7 +3,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 const links = [
   { id: 'work', label: 'Automations' },
-  { id: 'ml', label: 'Machine Learning' },
+  { id: 'ml', label: 'ML & Gen AI' },
   { id: 'services', label: 'Services' },
   { id: 'tools', label: 'Tools' },
   { id: 'process', label: 'Process' },
