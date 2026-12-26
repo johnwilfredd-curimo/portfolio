@@ -1,0 +1,467 @@
+:root {
+  /* a hundredth of the page's width, measured in lib/ticker.ts. The unit vw changes when the scrollbar goes away under a project, and then the whole page would shift. */
+  --vw: 1vw;
+  --gutter: clamp(1.1rem, 3.6 * var(--vw), 3.5rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --between: clamp(6rem, 13 * var(--vw), 11rem);
+  /* the bar at the top, and the air under it */
+  --bar: 5.25rem;
+}
+
+html {
+  background: var(--night);
+  color: var(--soft);
+  font-family: var(--font-sans);
+  /* grows a little on very large screens */
+  font-size: clamp(100%, 50% + 0.5 * var(--vw), 137.5%);
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+  scrollbar-gutter: stable;
+  scrollbar-color: color-mix(in srgb, var(--soft) 45%, var(--night)) var(--night);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+/* the page under a project or the menu keeps its width when the scrollbar goes, so nothing in it moves */
+html[data-cover] {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+  body {
+    padding-right: var(--bar-room);
+  }
+  .nav {
+    right: var(--bar-room);
+  }
+  .backdrop {
+    width: calc(100% - var(--bar-room));
+  }
+}
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+  font-size: 0.9063rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+/* the sea of dots moves behind the words; a halo in the colour of the page keeps them readable */
+main,
+.foot,
+.vault {
+  text-shadow: var(--halo);
+}
+h1,
+h2,
+h3,
+strong {
+  color: var(--lit);
+  font-weight: 500;
+  text-shadow: var(--glow), var(--halo);
+}
+::selection {
+  background: var(--lit);
+  color: var(--night);
+  text-shadow: none;
+}
+:focus-visible {
+  outline: 2px solid var(--lit);
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-shadow: inherit;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 30;
+  padding: 0.7rem 1rem;
+  background: var(--lit);
+  color: var(--night);
+  transform: translateY(-5rem);
+  &:focus {
+    transform: none;
+  }
+}
+
+/* samples for the graphics card: see Warm.tsx */
+.warm {
+  --tone: #4aa8ff;
+  /* in pixels: the same samples on every screen. One whole and one broken size give the kinds of drawing that the real cards need */
+  --w: 204px;
+  --h: 345.6px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 320px;
+  height: 352px;
+  opacity: 0.004;
+  pointer-events: none;
+}
+/* the growing brackets, at a size between two pixels */
+.warm__line {
+  position: absolute;
+  inset: 0.5px;
+  background: linear-gradient(currentColor 0 0) 0 0 / 7.4px 1.3px no-repeat;
+}
+/* the names on the contact platform: words and brackets that slide into a place between two pixels */
+.warm__strip {
+  --by: 1;
+  position: absolute;
+  top: 0;
+  left: 0.141px;
+  width: 300px;
+  animation: slide 0.7s both;
+  &::before {
+    content: '00000000';
+  }
+  .corners {
+    position: absolute;
+    top: 3.3px;
+    left: 5.4px;
+    width: 60.7px;
+    height: 30.3px;
+  }
+}
+.warm .card {
+  top: 0;
+  left: 0;
+  &:empty::before {
+    will-change: opacity;
+  }
+  + .card:empty::before {
+    opacity: 0.5;
+  }
+}
+.warm .torch__lit {
+  --r: 12px;
+  --x: 8px;
+  --y: 8px;
+}
+.warm :is(.torch__lit, .row__pause)::before {
+  content: '00000000';
+}
+
+/* text that is still being decoded */
+.decode .sr-only {
+  user-select: none;
+}
+.decode[data-wait] {
+  opacity: 0;
+}
+.decode__rest {
+  visibility: hidden;
+}
+
+/* words with a light over them: the lit copy lies on the plain one and is only seen where the light is */
+.decode--torch {
+  display: block;
+}
+.torch {
+  display: grid;
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+.torch__lit {
+  color: var(--lit);
+  text-shadow: var(--glow);
+  mask-image: radial-gradient(circle var(--r, 0px) at var(--x, 0px) var(--y, 0px), #000 34%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* thin brackets at the corners, the left pair and the right pair; they jump sideways when pointed at */
+.corners {
+  --bracket: 8px;
+  --arm: var(--bracket);
+  position: relative;
+  /* whole pixels only: anything between them is far more work to draw */
+  @supports (width: round(1.5px, 1px)) {
+    --arm: round(var(--bracket), 1px);
+  }
+  transition:
+    --bracket 0.35s var(--ease),
+    color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.5s var(--ease);
+  &::before,
+  &::after {
+    --line: linear-gradient(currentColor 0 0);
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      var(--line) var(--at) 0 / var(--arm) 1px,
+      var(--line) var(--at) 0 / 1px var(--arm),
+      var(--line) var(--at) 100% / var(--arm) 1px,
+      var(--line) var(--at) 100% / 1px var(--arm);
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--shine) 65%, transparent));
+    pointer-events: none;
+  }
+  &::before {
+    --at: 0%;
+  }
+  &::after {
+    --at: 100%;
+  }
+  &:active {
+    --bracket: 5px;
+  }
+}
+@media (hover: hover) {
+  .corners:hover {
+    --bracket: 13px;
+    &::before {
+      animation: jump 0.3s steps(1, end);
+    }
+    &::after {
+      animation: jump 0.3s steps(1, end) reverse;
+    }
+  }
+}
+@keyframes jump {
+  0% {
+    transform: translateX(-5px);
+    clip-path: inset(0 0 58% 0);
+  }
+  18% {
+    transform: translateX(4px);
+    clip-path: inset(44% 0 0 0);
+  }
+  36% {
+    transform: translateX(-3px);
+    clip-path: inset(0);
+  }
+  54% {
+    transform: translateX(5px);
+    clip-path: inset(0 0 40% 0);
+  }
+  72% {
+    transform: translateX(-2px);
+    clip-path: inset(62% 0 0 0);
+  }
+  90%,
+  100% {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+.title {
+  font-size: clamp(1.3rem, 1rem + 1.3 * var(--vw), 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.title__mark {
+  margin-right: 0.5em;
+  color: var(--dim);
+  letter-spacing: -0.06em;
+  text-shadow: var(--halo);
+}
+
+.head {
+  padding-inline: var(--gutter);
+  > p {
+    max-width: 72ch;
+    margin-top: 1rem;
+  }
+}
+.note {
+  font-size: 0.8438rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.6rem clamp(0.9rem, 4 * var(--vw), 1.45rem);
+  color: var(--lit);
+  text-shadow: var(--glow), var(--halo);
+  white-space: nowrap;
+}
+.button--main {
+  background: var(--plate);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--shine) 14%, transparent);
+  text-shadow: var(--glow);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--plate-up);
+      box-shadow: 0 0 44px color-mix(in srgb, var(--shine) 34%, transparent);
+    }
+  }
+}
+
+/* ---- the bar at the top ---- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2.6 * var(--vw), 1.25rem);
+  padding: 0.85rem var(--gutter);
+  font-size: 0.8125rem;
+  color: var(--ink);
+  text-shadow: var(--halo);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -1rem;
+    z-index: -1;
+    background: linear-gradient(var(--night) 45%, color-mix(in srgb, var(--night) 70%, transparent) 72%, transparent);
+    pointer-events: none;
+  }
+}
+.nav__home {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  margin-right: auto;
+}
+.mark {
+  height: calc(1.15rem * var(--size, 1));
+  fill: var(--lit);
+  /* the shade behind small texts would cover the glow */
+  text-shadow: none;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--shine) 60%, transparent));
+}
+.nav__links {
+  display: none;
+  a {
+    --bracket: 0px;
+    padding: 0.55rem 0.75rem;
+    color: var(--soft);
+    &:hover,
+    &:focus-visible,
+    &[aria-current] {
+      --bracket: 6px;
+      color: var(--lit);
+      text-shadow: var(--glow), var(--halo);
+    }
+  }
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  white-space: nowrap;
+  transition: color 0.3s;
+  svg {
+    width: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (hover: hover) {
+    &:hover {
+      color: var(--lit);
+      text-shadow: var(--glow), var(--halo);
+    }
+  }
+}
+.switch__word {
+  min-width: 10ch;
+  text-align: left;
+}
+.mode .switch__word {
+  min-width: 11ch;
+}
+.nav__more {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+}
+@media (min-width: 72rem) {
+  .nav__links {
+    display: flex;
+  }
+  .nav__more {
+    display: none;
+  }
+}
+/* a sun or a moon says enough where there is little room */
+@media (max-width: 39.99rem) {
+  .mode {
+    justify-content: center;
+    min-width: 2.25rem;
+    svg {
+      width: 1.15rem;
+    }
+    .switch__word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      min-width: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+.menu {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: color-mix(in srgb, var(--night) 95%, transparent);
+  color: var(--lit);
+  text-shadow: var(--glow);
+  &[open] {
+    display: grid;
+    align-content: center;
+    overflow-y: auto;
+  }
+  nav {
+    display: grid;
+    padding: 4.5rem var(--gutter) 2rem;
+  }
+  nav a {
+    padding: 0.55rem 0;
+    font-size: clamp(1.35rem, 6.4 * var(--vw), 1.9rem);
+    letter-spacing: -0.02em;
+  }
+}
+.menu__close {
+  position: fixed;
+  top: 0.95rem;
+  right: var(--gutter);
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8125rem;
+}
+
+[data-stage='off'] canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    /* none at all: even the shortest one would let a scene measure the page as it was before the change */
+    transition: none !important;
+  }
+}

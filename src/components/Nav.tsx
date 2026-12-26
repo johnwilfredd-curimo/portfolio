@@ -1,70 +1,62 @@
-import { useEffect, useState } from 'react'
-import { ThemeToggle } from './ThemeToggle'
-
-const links = [
-  { id: 'work', label: 'Automations' },
-  { id: 'ml', label: 'ML & Gen AI' },
-  { id: 'services', label: 'Services' },
-  { id: 'tools', label: 'Tools' },
-  { id: 'process', label: 'Process' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
-]
+import { useEffect, useRef, useState } from 'react'
+import { sections } from '../content'
+import { touch } from '../lib/sound'
+import { cover } from '../lib/ticker'
+import { Decode } from './Decode'
+import { Mark } from './Name'
+import { ModeSwitch, SoundSwitch } from './Switches'
 
 export function Nav() {
-  const [active, setActive] = useState('')
+  const [active, setActive] = useState(''), [open, setOpen] = useState(false), menu = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
-    const sections = links
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => el !== null)
-    if (!sections.length) return
-
-    // A band across the upper-middle of the viewport decides the current section,
-    // so the highlight changes as a heading settles under the bar.
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        }
-      },
-      { rootMargin: '-25% 0px -65% 0px' },
-    )
-    sections.forEach((s) => obs.observe(s))
-    return () => obs.disconnect()
+    // a line a third of the way down the screen decides which section is current
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-34% 0px -65% 0px' })
+    for (const id of ['top', ...sections.map((s) => s.id)]) {
+      const el = document.getElementById(id)
+      if (el) seen.observe(el)
+    }
+    return () => seen.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!open) return
+    menu.current?.showModal()
+    cover.on = true
+    return () => {
+      cover.on = false
+    }
+  }, [open])
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3 sm:gap-6 sm:px-8">
-        <a
-          href="#top"
-          className="shrink-0 font-display text-lg font-bold leading-none transition-colors hover:text-olive"
-          aria-label="Back to top"
-        >
-          JC
-        </a>
-
-        <nav aria-label="Sections" className="min-w-0 flex-1">
-          <ul className="flex items-center gap-5 overflow-x-auto [scrollbar-width:none] sm:gap-7 [&::-webkit-scrollbar]:hidden">
-            {links.map((l) => (
-              <li key={l.id}>
-                <a
-                  href={`#${l.id}`}
-                  aria-current={active === l.id ? 'true' : undefined}
-                  className={`block whitespace-nowrap py-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
-                    active === l.id ? 'text-olive' : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+    <header className="nav">
+      <a href="#top" className="nav__home" aria-label="JC, back to top" {...touch}>
+        <Mark />
+      </a>
+      <nav aria-label="Sections" className="nav__links">
+        {sections.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className="corners" aria-current={active === s.id ? 'true' : undefined} {...touch}>
+            <Decode text={s.label} />
+          </a>
+        ))}
+      </nav>
+      <SoundSwitch />
+      <ModeSwitch />
+      <button type="button" className="nav__more corners" aria-haspopup="dialog" onClick={() => setOpen(true)} {...touch}>
+        <Decode text="Menu" />
+      </button>
+      <dialog ref={menu} className="menu" aria-label="Sections" onClose={() => setOpen(false)}>
+        <button type="button" className="menu__close corners" onClick={() => menu.current?.close()} {...touch}>
+          {open && <Decode text="Close" />}
+        </button>
+        <nav aria-label="Sections">
+          {sections.map((s, i) => (
+            <a key={s.id} href={`#${s.id}`} onClick={() => menu.current?.close()} {...touch}>
+              {open ? <Decode text={s.label} delay={i * 0.05} time={0.4} /> : s.label}
+            </a>
+          ))}
         </nav>
-
-        <ThemeToggle />
-      </div>
+      </dialog>
     </header>
   )
 }

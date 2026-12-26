@@ -1,0 +1,638 @@
+.hero {
+  --foot: clamp(1.6rem, 3 * var(--vw), 2.6rem);
+  /* the height of the first screen; the style lab keeps a bar at its lower end */
+  --screen: calc(100svh - var(--dock, 0px));
+  position: relative;
+  padding-inline: var(--gutter);
+  overflow-x: clip;
+}
+/* the first screen. Where there is room (see below) the wrapper gives up its box, and the introduction moves in between its last two parts */
+.hero__view {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(15rem, 1fr) auto auto;
+  min-height: var(--screen);
+  padding: 5.6rem 0 var(--foot);
+}
+.hero__chip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__still {
+  display: none;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  width: 100%;
+  height: 78%;
+}
+/* a background, so that it is only fetched where 3D cannot run */
+[data-stage='off'] .hero__still {
+  display: block;
+  /* beside the photo, as in the moving scene */
+  background: url('/chip.webp') left calc(-34 * var(--vw)) top 46% / calc(118 * var(--vw)) auto no-repeat;
+  @media (min-width: 60rem) {
+    background-position: 50% 60%;
+    background-size: contain;
+    /* its lines end where the words are */
+    mask-image: linear-gradient(var(--fade, 90deg), transparent 22%, #000 35%);
+    transform: translateX(calc(var(--chip, 50%) - 50%)) scale(var(--less, 1));
+  }
+  /* on a phone held sideways, in the gap between the buttons and the photo */
+  @media (min-width: 40rem) and (max-height: 29.99rem) {
+    background-position: 71% 32%;
+    background-size: auto 49%;
+  }
+  @media (min-width: 48rem) and (max-height: 29.99rem) {
+    background-position: 68% 29%;
+    background-size: auto 63%;
+  }
+}
+/* drawn on white, which takes the colour of the page here */
+[data-stage='off'][data-theme='light'] .hero__still {
+  background-color: var(--night);
+  background-image: url('/chip-light.webp');
+  background-blend-mode: multiply;
+}
+.hero__view > *,
+.hero__hello {
+  position: relative;
+  z-index: 1;
+}
+/* everything hangs from the letters of the name, which may still be on their way */
+.hero:not([data-set]) :is(.hero__view, .hero__hello) {
+  visibility: hidden;
+}
+
+/* the name: strips of one drawing, so that it can be torn and put back */
+.name {
+  grid-row: 1;
+  /* it arrives torn, so it must not be seen whole before; far too faint to see, but not 0, so that it is drawn while the page loads */
+  &:not([data-on]) {
+    opacity: 0.004;
+  }
+}
+.name__lines {
+  position: relative;
+  display: none;
+  width: 100%;
+  /* or the halo of one line would lie on the line above it, where a font draws them */
+  text-shadow: none;
+}
+.name__lines svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--lit);
+}
+.name__lines .name__source {
+  width: 0;
+  height: 0;
+}
+.name__lines .name__band {
+  opacity: 0;
+}
+.name__lines .name__glow {
+  opacity: 0.5;
+  fill: var(--shine);
+  filter: blur(7px);
+}
+.name__lines .name__glow--1 {
+  filter: blur(26px);
+}
+/* --shape: how many times as wide as high it is. No name gets higher than the first length */
+.name__lines--three {
+  display: block;
+  max-width: min(12.5rem * var(--shape), 23rem);
+}
+@media (min-width: 34rem) {
+  .name__lines--three {
+    display: none;
+  }
+  .name__lines--two {
+    display: block;
+    max-width: min(14rem * var(--shape), 44rem);
+  }
+}
+@media (min-width: 60rem), (min-width: 40rem) and (max-height: 35rem) {
+  .name__lines--two {
+    display: none;
+  }
+  .name__lines--one {
+    display: block;
+  }
+}
+
+/* a line of signs while the chip is being made, in the place where it will stand */
+.hero__wait {
+  position: absolute;
+  z-index: 1;
+  left: 24%;
+  top: 62%;
+  color: var(--lit);
+  font-size: 0.8125rem;
+  transform: translateX(-50%);
+  &::before {
+    content: '--=+=----=';
+    animation: wait 0.9s steps(1) infinite;
+  }
+}
+[data-stage='off'] :is(.hero__wait, .hero__hint) {
+  display: none;
+}
+@keyframes wait {
+  0% {
+    content: '--=+=----=';
+  }
+  20% {
+    content: '=--=+=----';
+  }
+  40% {
+    content: '--=--=+=--';
+  }
+  60% {
+    content: '----=--=+=';
+  }
+  80% {
+    content: '+=----=--=';
+  }
+}
+
+.hero__role {
+  margin-top: 1.4rem;
+  color: var(--ink);
+  font-size: 0.8438rem;
+  line-height: 1.6;
+  text-shadow: var(--glow), var(--halo);
+}
+
+/* the figures: a number and what it counts */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: clamp(1.2rem, 2.4 * var(--vw), 2.9rem);
+  margin-top: 1.1rem;
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+  dt {
+    max-width: 14.5ch;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  dd {
+    color: var(--lit);
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow: var(--glow), var(--halo);
+  }
+}
+
+/* the photo stands in front of the chip, with soft light behind it; the room fades out at the bottom, not the photo, so that the light is not cut off at its sides */
+.hero__room {
+  --high: min(100% - 2.5rem, max(27rem, 62 * var(--vw)));
+  margin: -2.5rem calc(var(--gutter) * -1) 0;
+  mask-image: linear-gradient(#000 82%, transparent);
+  pointer-events: none;
+}
+.hero__me {
+  position: absolute;
+  right: -0.6rem;
+  bottom: 0;
+  width: auto;
+  height: var(--high);
+  aspect-ratio: 900 / 1172;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--shine) 24%, transparent));
+  will-change: transform;
+}
+.hero__line {
+  max-width: 34rem;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 0.94rem + 0.75 * var(--vw), 1.5rem);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  text-shadow: var(--glow), var(--halo);
+  text-wrap: balance;
+}
+.hero__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem clamp(0.6rem, 2 * var(--vw), 0.9rem);
+  margin-top: 1.4rem;
+}
+.hero__hello {
+  max-width: 46rem;
+  padding-bottom: 0.5rem;
+}
+/* the scene moves it to the exact middle of the chip */
+.hero__hint {
+  position: absolute;
+  z-index: 1;
+  bottom: 1.3rem;
+  left: var(--chip, 50%);
+  color: var(--soft);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+/* no room for it, or nothing that answers */
+@media (max-width: 68.99rem), (max-height: 35rem), (prefers-reduced-motion: reduce) {
+  .hero__hint {
+    display: none;
+  }
+}
+/* a tablet held upright has room for the introduction too */
+@media (min-width: 40rem) and (max-aspect-ratio: 1 / 1) {
+  .hero__view {
+    min-height: calc(var(--screen) - 7.5rem);
+  }
+}
+
+/* where the photo stands before the chip, a narrow screen shows them that way round too */
+:is([data-place='tpc'], [data-place='pct'], [data-place='ptc']) {
+  .hero__me {
+    right: auto;
+    left: -0.6rem;
+  }
+  &[data-stage='off'] .hero__still {
+    @media (max-width: 59.99rem) {
+      background-position: right calc(-34 * var(--vw)) top 46%;
+    }
+    @media (min-width: 40rem) and (max-height: 29.99rem) {
+      background-position: 31% 30%;
+    }
+  }
+}
+
+/* wide and high enough: everything on the first screen, in three columns: the words, the chip and the photo, in any order. The titles stand on top of the words, the figures on top of the chip, and the photo in front of the name */
+@media (min-width: 48rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) {
+  .hero {
+    --top: 5.6rem;
+    --words: max(21rem, min(28.5rem, 30 * var(--vw)));
+    /* the height of the capitals: as their style has them, but no more than the rest leaves of the screen. --drop: how much lower the J may hang */
+    --rest: 34rem;
+    --letters: min((100 * var(--vw) - 2 * var(--gutter)) * var(--caps), max(3.4rem, (var(--screen) - var(--rest)) / var(--drop)));
+    /* where the hair begins: so much of the capitals is behind the head */
+    --over: 0.5;
+    --crown: calc(var(--top) + var(--letters) * (1 - var(--over)));
+    --high: min((var(--screen) - var(--crown)) / 1.03, var(--widest, 47) * var(--vw), 62rem);
+    --me: calc(var(--high) * 900 / 1172);
+    /* the photo stands a little inside the edge of the page */
+    --aside: calc(var(--me) + 1.4 * var(--vw));
+    /* the order: the column of the words, that of the chip, the three widths, and the end of the photo that is fixed */
+    --t: 1;
+    --c: 2;
+    --first: var(--words);
+    --second: minmax(0, 1fr);
+    --third: var(--aside);
+    --left: auto;
+    --right: calc(var(--gutter) + 1.4 * var(--vw));
+    --chip: 50%;
+    display: grid;
+    grid-template-columns: var(--first) var(--second) var(--third);
+    grid-template-rows: auto auto minmax(1rem, 1fr) auto auto auto;
+    column-gap: 1.8rem;
+    min-height: var(--screen);
+    padding-block: var(--top) var(--foot);
+  }
+  [data-photo='0'] .hero {
+    --over: -0.4;
+  }
+  :is([data-photo='2'], [data-photo='3']) .hero {
+    --over: 1.1;
+  }
+  [data-place='tpc'] .hero {
+    --c: 3;
+    --second: var(--me);
+    --third: minmax(0, 1fr);
+    --left: calc(var(--gutter) + var(--words) + 1.8rem);
+    --right: auto;
+    --chip: 82%;
+    --less: 0.84;
+  }
+  [data-place='ctp'] .hero {
+    --t: 2;
+    --c: 1;
+    --first: minmax(0, 1fr);
+    --second: var(--words);
+    --chip: 18%;
+    --less: 0.84;
+    --fade: 270deg;
+  }
+  [data-place='cpt'] .hero {
+    --t: 3;
+    --c: 1;
+    --first: minmax(0, 1fr);
+    --second: var(--me);
+    --third: var(--words);
+    --right: calc(var(--gutter) + var(--words) + 1.8rem);
+    --chip: 18%;
+    --less: 0.84;
+    --fade: 270deg;
+  }
+  [data-place='pct'] .hero {
+    --t: 3;
+    --first: var(--aside);
+    --third: var(--words);
+    --left: calc(var(--gutter) + 1.4 * var(--vw));
+    --right: auto;
+    --fade: 270deg;
+  }
+  [data-place='ptc'] .hero {
+    --t: 2;
+    --c: 3;
+    --first: var(--aside);
+    --second: var(--words);
+    --third: minmax(0, 1fr);
+    --left: calc(var(--gutter) + 1.4 * var(--vw));
+    --right: auto;
+    --chip: 82%;
+    --less: 0.84;
+  }
+  .hero__view {
+    display: contents;
+  }
+  .name {
+    grid-column: 1 / -1;
+  }
+  .name__lines--one,
+  .name__lines--apart {
+    height: calc(var(--letters) * var(--drop));
+  }
+  /* the letters make room for the head */
+  .name__lines--apart {
+    display: block;
+  }
+  .name[data-apart] .name__lines--one {
+    display: none;
+  }
+  .hero__role,
+  .hero__line,
+  .hero__hello,
+  .hero__go {
+    grid-column: var(--t);
+  }
+  .hero__role {
+    grid-row: 2;
+    white-space: nowrap;
+  }
+  .facts {
+    grid-row: 2;
+    grid-column: var(--c);
+    align-self: start;
+    gap: clamp(1.2rem, 1.6 * var(--vw), 2.9rem);
+    width: max-content;
+    margin-top: 1.5rem;
+    /* no wider than the words in it */
+    div + div dt {
+      max-width: 11.5ch;
+    }
+  }
+  .hero__line {
+    grid-row: 4;
+  }
+  .hero__hello {
+    grid-row: 5;
+    max-width: none;
+    margin-top: 0.85rem;
+    padding: 0;
+  }
+  .hero__go {
+    grid-row: 6;
+  }
+  .hero__room {
+    --high: inherit;
+    --sill: calc(var(--crown) + var(--high) * 0.956);
+    /* the room is the whole section, not one column of it, so that the mask never reaches the hair */
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    mask-image: linear-gradient(#000 calc(var(--sill) - var(--high) * 0.2), transparent var(--sill));
+  }
+  /* in the picture the hair begins 4.4% below the upper edge */
+  .hero__me,
+  :is([data-place='tpc'], [data-place='pct'], [data-place='ptc']) .hero__me {
+    top: calc(var(--crown) - var(--high) * 0.044);
+    right: var(--right);
+    bottom: auto;
+    left: var(--left);
+  }
+  .hero__wait {
+    left: var(--chip);
+    top: 59%;
+  }
+}
+/* no room for the figures above the chip: they go under the titles, and the words get smaller for them */
+@media (min-width: 48rem) and (max-width: 76.99rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem), (min-width: 77rem) and (max-width: 83.99rem) and (min-aspect-ratio: 1 / 1) and (max-aspect-ratio: 7 / 4) {
+  .hero {
+    --rest: 39rem;
+    grid-template-rows: auto auto minmax(max-content, 1fr) auto auto auto;
+  }
+  .facts {
+    grid-row: 3;
+    grid-column: var(--t);
+    gap: 1.2rem;
+    margin-block: 1rem 1.2rem;
+  }
+}
+/* the statement stays on two lines */
+@media (min-width: 48rem) and (max-width: 83.99rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) {
+  .hero__line {
+    font-size: clamp(1.18rem, 1.8 * var(--vw), 1.35rem);
+  }
+}
+@media (min-width: 48rem) and (max-width: 76.99rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) and (max-height: 45rem) {
+  .hero {
+    --rest: 38.4rem;
+  }
+  .facts {
+    margin-block: 0.7rem 0.8rem;
+  }
+  .hero__hello {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+@media (min-width: 48rem) and (max-width: 76.99rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) {
+  .hero__hello {
+    font-size: 0.875rem;
+  }
+  /* both buttons in one row */
+  .hero__go {
+    gap: 0.75rem;
+    .button {
+      padding-inline: 0.95rem;
+    }
+  }
+}
+@media (min-width: 77rem) and (max-width: 95.99rem) and (min-aspect-ratio: 7 / 4) and (min-height: 30rem) {
+  /* the figures need the room beside the photo */
+  .hero {
+    --widest: 41;
+  }
+}
+@media (min-width: 48rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) and (max-height: 44rem) {
+  .hero__line {
+    font-size: 1.25rem;
+  }
+}
+@media (min-width: 48rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) and (max-height: 40rem) {
+  .hero {
+    --top: 5.2rem;
+    --rest: 33rem;
+  }
+  .hero__role {
+    margin-top: 1rem;
+  }
+  .hero__hello {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+}
+/* the label moves to the side of its number, where the middle of the page is free */
+@media (min-width: 80rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) {
+  .facts dt {
+    font-size: 0.8125rem;
+  }
+  .facts dd {
+    font-size: clamp(2rem, 1.1rem + 1.15 * var(--vw), 2.6rem);
+  }
+  [data-place='tcp'] .facts div {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.8rem;
+  }
+}
+@media (min-width: 48rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) and (max-height: 35rem) {
+  .hero {
+    --top: 4.9rem;
+    --rest: 27rem;
+  }
+  .hero__role {
+    margin-top: 0.9rem;
+  }
+  .facts {
+    margin-top: 1rem;
+  }
+  .hero__line {
+    font-size: 1.05rem;
+  }
+  .hero__hello {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .hero__go {
+    margin-top: 1rem;
+  }
+}
+
+/* phones held sideways, and windows about as small: the photo at one end, the words at the other, the introduction after the first screen */
+@media (min-width: 40rem) and (max-height: 29.99rem), (min-width: 40rem) and (max-width: 47.99rem) and (max-height: 35rem) {
+  .hero__view {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0.6rem, 1fr) auto auto;
+    column-gap: 1.8rem;
+    padding-top: 4.9rem;
+  }
+  .name,
+  .hero__line,
+  .hero__go {
+    grid-column: 1 / -1;
+  }
+  .name__lines--one {
+    max-width: calc(4.2rem * var(--shape));
+  }
+  .hero__role {
+    margin-top: 0.9rem;
+  }
+  /* three short lines beside the three titles */
+  .facts {
+    grid-row: 2;
+    grid-column: 2;
+    grid-template-columns: auto;
+    gap: 0;
+    align-self: start;
+    margin-top: 0.9rem;
+    div {
+      flex-direction: row-reverse;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    :is(dt, dd) {
+      max-width: none;
+      line-height: 1.35rem;
+    }
+    dd {
+      min-width: 3ch;
+      font-size: 1rem;
+    }
+  }
+  .hero__room {
+    --high: 67svh;
+    /* the photo stands a little above the lower edge and fades out there */
+    --lift: calc(var(--high) * 0.07);
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    mask-image: linear-gradient(#000 calc(100% - var(--high) * 0.2 - var(--lift)), transparent calc(100% - var(--lift)));
+  }
+  .hero__me {
+    right: calc(var(--gutter) * 0.6 + 2.6 * var(--vw));
+    bottom: var(--lift);
+  }
+  .hero__line {
+    grid-row: 4;
+    /* no wider than its first line, so that the chip knows how much room there is */
+    max-width: 30ch;
+    font-size: 1.05rem;
+  }
+  .hero__go {
+    grid-row: 5;
+    margin-top: 1rem;
+  }
+  .hero__wait {
+    left: 50%;
+    top: 59%;
+  }
+  :is([data-place='tpc'], [data-place='pct'], [data-place='ptc']) {
+    .hero__view {
+      grid-template-columns: minmax(0, 1fr) max-content;
+    }
+    .hero__role {
+      justify-self: end;
+    }
+    .hero__line,
+    .hero__go {
+      justify-self: end;
+    }
+    .hero__line {
+      width: 30ch;
+    }
+    .hero__me {
+      right: auto;
+      left: calc(var(--gutter) * 0.6 + 2.6 * var(--vw));
+    }
+  }
+}
+/* on the narrowest of them the photo stands lower, so that the figures end beside the head and not on it */
+@media (min-width: 40rem) and (max-width: 47.99rem) and (max-height: 29.99rem) {
+  .hero__room {
+    --high: calc(33 * var(--vw));
+    --lift: 0px;
+  }
+  .hero__me {
+    bottom: calc(var(--high) * -0.2);
+  }
+}

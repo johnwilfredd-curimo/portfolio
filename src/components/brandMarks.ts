@@ -1,7 +1,6 @@
 // Brand marks for tools that simple-icons v16 does not ship.
 // OpenAI, Slack and AWS were removed from simple-icons after v13 and are restored here from
-// simple-icons@13; MATLAB and Matplotlib come from the devicon "plain" set. Same shape as a
-// SimpleIcon so ToolBadge can colour them with the identical isDarkHex rule.
+// simple-icons@13; MATLAB and Matplotlib come from the devicon "plain" set. tools.ts gives them their colours.
 
 export type BrandMark = {
   title: string
@@ -77,6 +76,54 @@ export type BrandArt = {
   title: string
   viewBox: string
   markup: string
+}
+
+/** The four colours of Google, from its sign-in button. */
+export const googleArt: BrandArt = {
+  title: 'Google',
+  viewBox: '0 0 48 48',
+  markup:
+    '<path fill="#ea4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285f4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#fbbc05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34a853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>',
+}
+
+/** Chroma: a yellow and a blue disc, and red where they meet. */
+export const chromaArt: BrandArt = {
+  title: 'Chroma',
+  viewBox: '0 0 24 24',
+  markup:
+    '<circle cx="16" cy="12" r="8" fill="#ffde2d"/><circle cx="8" cy="12" r="8" fill="#327eff"/><path fill="#327eff" d="M16 12a8 8 0 0 1-8 8v-8z"/><path fill="#ff6446" d="M8 12a8 8 0 0 1 8-8v8z"/>',
+}
+
+// Own drawings, for things that have no logo of their own.
+export const apiArt: BrandArt = {
+  title: 'REST APIs',
+  viewBox: '0 0 24 24',
+  markup:
+    '<g fill="none" stroke="#46c890" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 3.6H6.4A2.4 2.4 0 0 0 4 6v3.4c0 1.5-.9 2.6-2.4 2.6C3.1 12 4 13.1 4 14.6V18a2.4 2.4 0 0 0 2.4 2.4h1.2M16.4 3.6h1.2A2.4 2.4 0 0 1 20 6v3.4c0 1.5.9 2.6 2.4 2.6-1.5 0-2.4 1.1-2.4 2.6V18a2.4 2.4 0 0 1-2.4 2.4h-1.2"/></g><g fill="#7ce5b9"><circle cx="8.3" cy="12" r="1.35"/><circle cx="12" cy="12" r="1.35"/><circle cx="15.7" cy="12" r="1.35"/></g>',
+}
+export const webhookArt: BrandArt = {
+  title: 'Webhooks',
+  viewBox: '0 0 24 24',
+  markup:
+    '<g fill="none" stroke-width="2.1" stroke-linecap="round"><path stroke="#e0457b" d="M15.9 9A4.4 4.4 0 1 0 9.6 10.4L6.2 16.3"/><path stroke="#8f97a6" d="M7.3 12.8a4.4 4.4 0 1 0 2.7 4.1h7"/><path stroke="#4a8cf0" d="M12 6.7l3.5 5.9a4.4 4.4 0 1 1-1.2 7.2"/></g><circle cx="12" cy="6.6" r="1.8" fill="#e0457b"/><circle cx="5.7" cy="17" r="1.8" fill="#8f97a6"/><circle cx="17.6" cy="16.9" r="1.8" fill="#4a8cf0"/>',
+}
+export const keyArt: BrandArt = {
+  title: 'OAuth',
+  viewBox: '0 0 24 24',
+  markup: '<g fill="none" stroke="#f0b429" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.8" cy="16.2" r="5"/><path d="M11.4 12.6 20.9 3.1M16.8 7.2l3.3 3.3M13.6 10.4l2 2"/></g><circle cx="7.8" cy="16.2" r="1.6" fill="#ffd978"/>',
+}
+export const databaseArt: BrandArt = {
+  title: 'SQL',
+  viewBox: '0 0 24 24',
+  markup:
+    '<path fill="#2f86e6" d="M3 5.4v13.2C3 20.5 7 22 12 22s9-1.5 9-3.4V5.4z"/><path fill="#5bb0ff" d="M3 11.2c0 1.9 4 3.4 9 3.4s9-1.5 9-3.4v1.5c0 1.9-4 3.4-9 3.4s-9-1.5-9-3.4zM3 6.6C3 8.5 7 10 12 10s9-1.5 9-3.4v1.5c0 1.9-4 3.4-9 3.4S3 10 3 8.1z" opacity=".75"/><ellipse cx="12" cy="5.4" rx="9" ry="3.4" fill="#a8d6ff"/>',
+}
+/** many of one kind against a few of the other, in the colours of scikit-learn */
+export const balanceArt: BrandArt = {
+  title: 'imbalanced-learn',
+  viewBox: '0 0 24 24',
+  markup:
+    '<g fill="none" stroke="#9aa3b2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.2 3.4 12.6M12 8.2l8.6-4.4M12 8.2v12M8 20.6h8"/></g><circle cx="5.6" cy="7.6" r="4.4" fill="#f7931e"/><circle cx="19" cy="2.6" r="1.9" fill="#3499cd"/>',
 }
 
 // Groq and Vapi ship square app-style marks; keeping their own colours reads better at 14px.

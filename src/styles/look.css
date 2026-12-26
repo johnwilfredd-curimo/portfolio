@@ -1,0 +1,111 @@
+/* The two looks. Registered as colours, so that they can also fade where a browser cannot fade whole pictures. */
+@property --night {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #09090b;
+}
+@property --lit {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f0f3f7;
+}
+@property --soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b0b9c6;
+}
+@property --dim {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8d95a3;
+}
+@property --shade {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #09090b;
+}
+@property --shine {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+/* size of the brackets at the corners of a button */
+@property --bracket {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+/* read by Row.tsx, which needs them in pixels */
+@property --gap {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 20px;
+}
+@property --view {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 800px;
+}
+
+/* the names on the platform keep the dark look, because the platform does */
+:root,
+.ways__names {
+  color-scheme: dark;
+  /* the page, words that carry light, headings, running text, notes */
+  --night: #09090b;
+  --lit: #ffffff;
+  --ink: #f0f3f7;
+  --soft: #b0b9c6;
+  --dim: #8d95a3;
+  /* what lies behind the words, and what shines out of them */
+  --shade: #09090b;
+  --shine: rgb(226 238 255);
+  --glow: 0 0 1.5px color-mix(in srgb, var(--shine) 60%, transparent), 0 0 8px color-mix(in srgb, var(--shine) 48%, transparent), 0 0 22px color-mix(in srgb, var(--shine) 26%, transparent);
+  --halo: 0 0 2px var(--shade), 0 0 4px var(--shade), 0 0 6px var(--shade), 0 0 9px var(--shade), 0 0 14px var(--shade), 0 0 22px var(--shade);
+  --hair: color-mix(in srgb, var(--lit) 17%, transparent);
+  /* what a project's colour is mixed with to stand out on this page, and the filled button */
+  --with: #fff;
+  --plate: rgb(255 255 255 / 0.15);
+  --plate-up: rgb(255 255 255 / 0.25);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  /* what a white page has; the page of the site is one of those in pages.css */
+  --night: #f7f8f9;
+  --lit: #05070b;
+  --ink: #0f131b;
+  --soft: #1e2535;
+  --dim: #283042;
+  --shade: #fcfcfc;
+  --shine: rgb(255 255 255);
+  --halo: 0 0 3px var(--shade), 0 0 7px var(--shade), 0 0 14px var(--shade), 0 0 22px var(--shade);
+  --glow: 0 0 2px color-mix(in srgb, var(--shine) 90%, transparent), 0 0 9px color-mix(in srgb, var(--shine) 85%, transparent), 0 0 20px color-mix(in srgb, var(--shine) 60%, transparent);
+  --with: #000;
+  --plate: rgb(5 7 11 / 0.08);
+  --plate-up: rgb(5 7 11 / 0.15);
+}
+/* the two looks fade into each other as whole pictures (theme.ts); a browser that cannot do that fades the colours */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+}
+@supports not (view-transition-name: none) {
+  :root {
+    transition:
+      --night 0.6s,
+      --lit 0.6s,
+      --ink 0.6s,
+      --soft 0.6s,
+      --dim 0.6s,
+      --shade 0.6s,
+      --shine 0.6s;
+  }
+}

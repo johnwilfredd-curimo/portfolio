@@ -1,0 +1,211 @@
+.projects {
+  margin-top: var(--between);
+  overflow-x: clip;
+}
+#ml {
+  margin-top: calc(var(--between) * 0.8);
+}
+.note--after {
+  max-width: 96ch;
+  margin-top: 2.4rem;
+  padding-inline: var(--gutter);
+}
+
+/* the row stands on the inside of a curve: its middle is far away, its ends come close */
+.row {
+  --w: 12.75rem;
+  --h: 21.6rem;
+  --gap: 1.25rem;
+  --step: 0.2;
+  --view: 50rem;
+  margin-top: clamp(1rem, 2.4 * var(--vw), 2rem);
+}
+.row--wide {
+  --w: 27rem;
+  --h: 16.9rem;
+  --gap: 1.6rem;
+  --step: 0.36;
+  --view: 78rem;
+}
+.row__arc {
+  position: relative;
+  height: calc(var(--h) * 1.62);
+  perspective: var(--view);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  &:active {
+    cursor: grabbing;
+  }
+}
+.row--wide .row__arc {
+  height: calc(var(--h) * 1.56);
+}
+/* every project has its own colour: --tone */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(90% 55% at 50% 58%, color-mix(in srgb, var(--tone) 24%, transparent), transparent),
+    linear-gradient(color-mix(in srgb, var(--tone) 13%, var(--card-top)), color-mix(in srgb, var(--tone) 30%, var(--card-low)));
+  color: var(--lit);
+  text-align: left;
+  text-shadow: none;
+  cursor: inherit;
+  backface-visibility: hidden;
+  will-change: transform;
+  --card-top: #0f0f13;
+  --card-low: #0b0b0f;
+  [data-theme='light'] & {
+    --card-top: color-mix(in oklab, var(--night) 36%, #fff);
+    --card-low: var(--night);
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* written out: "inherit" here would restyle everything in a card each time it moves */
+    border-radius: 14px;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--tone) 34%, color-mix(in srgb, var(--lit) 14%, transparent)),
+      inset 0 1px 0 color-mix(in srgb, #fff 26%, transparent);
+    pointer-events: none;
+  }
+  &:focus-visible {
+    outline-offset: -3px;
+    outline-width: 3px;
+  }
+  /* the glow of a card that is pointed at: drawn once, and only its strength changes */
+  @media (hover: hover) {
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 0 0 1.5px color-mix(in srgb, var(--tone) 45%, #fff),
+        inset 0 0 42px color-mix(in srgb, var(--tone) 55%, transparent);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      pointer-events: none;
+    }
+    .warm &::before,
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.7s;
+  }
+  &[data-on] canvas {
+    opacity: 1;
+  }
+}
+.card__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  [data-stage='off'] & {
+    opacity: 0.55;
+  }
+}
+.card__name {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 0.85rem 0.95rem 2.2rem;
+  background: linear-gradient(color-mix(in srgb, color-mix(in srgb, var(--tone) 12%, var(--card-top)) 86%, transparent), transparent);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-shadow: var(--glow);
+}
+.card__tag {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.3rem);
+  padding: 0.3rem 0.62rem 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--tone) 18%, var(--night)) 90%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 55%, transparent);
+  font-size: 0.7188rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  svg {
+    flex: none;
+    width: 0.55rem;
+    fill: color-mix(in srgb, var(--tone) 72%, var(--with));
+  }
+}
+.row--wide .card__name {
+  font-size: 0.9375rem;
+}
+.row__hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 1.6rem;
+  padding-inline: var(--gutter);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+.row__pause {
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--lit) 40%, transparent);
+  text-underline-offset: 0.35em;
+  .warm &,
+  &:hover {
+    color: var(--lit);
+    text-decoration-color: currentColor;
+    text-shadow: var(--glow), var(--halo);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row__pause {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  .row {
+    --w: 11.1rem;
+    --h: 18.9rem;
+    --gap: 1rem;
+    --step: 0.23;
+    --view: 44rem;
+  }
+  .row--wide {
+    --w: 18rem;
+    --h: 12.5rem;
+    --gap: 1.1rem;
+    --step: 0.36;
+    --view: 56rem;
+  }
+  .row__arc,
+  .row--wide .row__arc {
+    height: calc(var(--h) * 1.3);
+  }
+  .row--wide .card__name {
+    font-size: 0.8438rem;
+  }
+}

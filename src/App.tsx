@@ -1,51 +1,82 @@
-import { Cta } from './components/Cta'
+import { useCallback, useEffect, useState } from 'react'
+import { Backdrop } from './components/Backdrop'
+import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
-import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
-import { MlProjects } from './components/MlProjects'
 import { Nav } from './components/Nav'
 import { Process } from './components/Process'
-import { Reveal } from './components/Reveal'
+import { Automations, MlProjects } from './components/Projects'
 import { Services } from './components/Services'
-import { Stats } from './components/Stats'
 import { Tools } from './components/Tools'
-import { Works } from './components/Works'
+import { Vault } from './components/Vault'
+import { Warm } from './components/Warm'
+import { automationItems, mlItems, type Item } from './content'
+import { OpenProject, type From } from './lib/open'
+
+const items = [...automationItems, ...mlItems]
+/** the address names the open project, so that it can be sent to someone and the Back button closes it */
+const named = () => items.find((i) => `#${i.slug}` === location.hash)
+const write = (how: 'pushState' | 'replaceState', state: unknown, address: string) => {
+  try {
+    history[how](state, '', address)
+  } catch {
+    // a page opened from a folder may not change its address; everything else still works
+  }
+}
 
 function App() {
+  const [open, setOpen] = useState<{ item: Item; from?: From } | null>(() => {
+    const item = named()
+    return item ? { item } : null
+  })
+
+  useEffect(() => {
+    const sync = () => {
+      const item = named()
+      setOpen((now) => (now?.item === item ? now : item ? { item } : null))
+    }
+    addEventListener('popstate', sync)
+    return () => removeEventListener('popstate', sync)
+  }, [])
+
+  const show = useCallback((item: Item, from?: From) => {
+    write('pushState', { project: true }, `#${item.slug}`)
+    setOpen({ item, from })
+  }, [])
+  const step = useCallback((by: 1 | -1) => {
+    setOpen((now) => {
+      if (!now) return now
+      const group = items.filter((i) => i.group === now.item.group), item = group[(group.indexOf(now.item) + by + group.length) % group.length]
+      write('replaceState', history.state, `#${item.slug}`)
+      return { ...now, item }
+    })
+  }, [])
+  const close = useCallback(() => {
+    if (history.state?.project) history.back()
+    else write('replaceState', null, location.pathname + location.search)
+    setOpen(null)
+  }, [])
+
   return (
-    <>
+    <OpenProject value={show}>
+      <a href="#work" className="skip">
+        Skip to the projects
+      </a>
+      <Warm />
+      <Backdrop />
       <Nav />
-      <div className="mx-auto max-w-6xl overflow-x-clip px-5 sm:px-8">
+      <main>
         <Hero />
-        <Reveal>
-          <Stats />
-        </Reveal>
-        <main>
-          <Reveal>
-            <Works />
-          </Reveal>
-          <Reveal>
-            <MlProjects />
-          </Reveal>
-          <Reveal>
-            <Services />
-          </Reveal>
-          <Reveal>
-            <Tools />
-          </Reveal>
-          <Reveal>
-            <Process />
-          </Reveal>
-          <Reveal>
-            <Experience />
-          </Reveal>
-          <Reveal>
-            <Cta />
-          </Reveal>
-        </main>
-        <Footer />
-      </div>
-    </>
+        <Automations />
+        <MlProjects />
+        <Services />
+        <Tools />
+        <Process />
+        <Experience />
+        <Contact />
+      </main>
+      {open && <Vault item={open.item} from={open.from} onStep={step} onClose={close} />}
+    </OpenProject>
   )
 }
 

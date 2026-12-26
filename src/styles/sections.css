@@ -1,0 +1,683 @@
+/* ---- services: a ring in the middle, one service at each quarter ---- */
+.services {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: min(100svh - var(--bar), 58rem);
+  margin-top: var(--between);
+}
+.services__ring {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.services__list {
+  display: grid;
+  gap: 2.4rem;
+  padding: 0 var(--gutter);
+  li {
+    max-width: 25rem;
+  }
+  h3 {
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.02rem, 0.94rem + 0.4 * var(--vw), 1.25rem);
+    letter-spacing: -0.015em;
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.65rem;
+    color: var(--lit);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--lit) 35%, transparent);
+    text-shadow: var(--glow), var(--halo);
+    text-underline-offset: 0.4em;
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+@media (max-width: 899.98px) {
+  .services {
+    grid-template-rows: auto auto auto;
+  }
+  .services__ring {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    height: min(96 * var(--vw), 30rem, 84svh);
+  }
+  .services__list {
+    grid-row: 3;
+    li {
+      max-width: 34rem;
+    }
+  }
+}
+@media (min-width: 900px) {
+  .services__list {
+    grid-template-columns: minmax(15rem, 25rem) minmax(15rem, 25rem);
+    grid-template-rows: 1fr auto;
+    justify-content: space-between;
+    padding-block: clamp(2rem, 6vh, 4.5rem) 1.6rem;
+    li {
+      width: min(100%, 25 * var(--vw));
+    }
+    li:nth-child(even) {
+      justify-self: end;
+    }
+  }
+}
+
+/* ---- tools: a wall of blocks in front of a light, one row for each kind ---- */
+.tools {
+  margin-top: var(--between);
+}
+.wall {
+  /* the light, the joints between the blocks, and the blocks */
+  --beam: #ffffff;
+  --joint: #050506;
+  --block: #1b1c21;
+  --block-low: #0e0f12;
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin: clamp(1.8rem, 3.5 * var(--vw), 3rem) var(--gutter) 0;
+  padding: 6px;
+  background: var(--joint);
+  text-shadow: none;
+  overflow: clip;
+  [data-theme='light'] & {
+    --joint: color-mix(in oklab, var(--night) 72%, #26344f);
+    --block: color-mix(in oklab, var(--night) 22%, #fff);
+    --block-low: color-mix(in oklab, var(--night) 80%, #fff);
+  }
+}
+.wall__light {
+  position: absolute;
+  top: -21rem;
+  left: -21rem;
+  width: 42rem;
+  height: 42rem;
+  /* four colours at most: more than that is a kind of gradient that has to be prepared for itself */
+  background: radial-gradient(closest-side, var(--beam), color-mix(in srgb, var(--beam) 74%, transparent) 30%, color-mix(in srgb, var(--beam) 19%, transparent) 60%, transparent);
+  opacity: 0;
+  will-change: transform;
+}
+.wall__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(7.1rem, 30%), 1fr));
+    gap: 6px;
+  }
+}
+/* --lift comes from Tools.tsx: 0 at rest, about 1 right at the pointer; --brand is the tool's own colour */
+.tile {
+  --up: var(--lift, 0);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-height: 6.5rem;
+  padding: 0.85rem 0.75rem 0.7rem;
+  background:
+    radial-gradient(circle at 1.6rem 1.7rem, color-mix(in srgb, var(--brand, transparent) 26%, transparent), transparent 4.6rem),
+    linear-gradient(168deg, var(--block), color-mix(in srgb, var(--block) 30%, var(--block-low)) 46%, var(--block-low));
+  color: var(--ink);
+  font-size: 0.7813rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  transform: perspective(900px) translate3d(0, calc(var(--up) * -9px), calc(var(--up) * 46px)) rotateX(calc(var(--up) * 17deg)) rotateY(calc(var(--up) * -11deg));
+  will-change: transform;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  &::before {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.11);
+    [data-theme='light'] & {
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+    }
+  }
+  /* only its strength changes, so the glow costs next to nothing */
+  &::after {
+    background: radial-gradient(circle at 1.6rem 1.7rem, color-mix(in srgb, var(--brand, #dfe8ff) 46%, transparent), transparent 7.5rem);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--brand, #dfe8ff) 85%, #fff),
+      0 0 34px color-mix(in srgb, var(--brand, #dfe8ff) 75%, transparent);
+    opacity: calc(var(--up) * 0.95);
+  }
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+.tile--label {
+  justify-content: flex-start;
+  color: var(--lit);
+  font-size: 0.9063rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-shadow: var(--glow);
+}
+.tile--blank {
+  opacity: 0.55;
+}
+.logo {
+  width: 2.1rem;
+  height: 2.1rem;
+  object-fit: contain;
+  overflow: visible;
+}
+/* a logo part has one colour for the dark look and one for the light look */
+.logo__part {
+  fill: var(--dark);
+  @supports not (view-transition-name: none) {
+    transition: fill 0.6s;
+  }
+  [data-theme='light'] & {
+    fill: var(--light);
+  }
+}
+.wall__lines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (min-width: 60rem) {
+  .wall__row {
+    grid-template-columns: clamp(9.5rem, 15 * var(--vw), 14rem) minmax(0, 1fr);
+  }
+}
+@media (max-width: 59.99rem) {
+  .wall {
+    gap: 6px 0;
+  }
+  .tile--label {
+    min-height: 0;
+    padding: 0.8rem 0.75rem;
+    font-size: 0.9375rem;
+  }
+  .wall__row + .wall__row .tile--label {
+    margin-top: 0.9rem;
+  }
+}
+
+/* ---- process: the chip is put together while the section passes ---- */
+.process {
+  margin-top: var(--between);
+}
+.process__stay {
+  position: relative;
+  display: grid;
+  overflow-x: clip;
+}
+.process__chip {
+  /* reaches up behind the bar, so that steps that have passed do not come out above it */
+  --over: 3.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  order: 1;
+  height: calc(min(80 * var(--vw), 25rem, 42svh) + var(--over));
+  margin-top: calc(var(--over) * -1);
+  padding-top: var(--over);
+  background: linear-gradient(transparent, var(--night) var(--over) 82%, transparent);
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+/* one column: the heading, the chip that stays, and the steps that pass under it */
+.process__words {
+  display: contents;
+  .title {
+    position: relative;
+    z-index: 2;
+    margin-inline: var(--gutter);
+  }
+}
+.process ol {
+  order: 2;
+  max-width: 34rem;
+  margin: 0.6rem var(--gutter) 0;
+}
+.process li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--hair);
+  > span {
+    color: var(--soft);
+    line-height: 1.65rem;
+    transition: color 0.4s;
+  }
+  h3 {
+    color: var(--ink);
+    font-size: 1.0313rem;
+    letter-spacing: -0.015em;
+    text-shadow: var(--halo);
+    transition:
+      color 0.4s,
+      text-shadow 0.4s;
+  }
+  p {
+    grid-column: 2;
+  }
+  &[data-state='now'] {
+    > span,
+    h3 {
+      color: var(--lit);
+      text-shadow: var(--glow), var(--halo);
+    }
+  }
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  .process {
+    height: 220vh;
+    /* it fills the screen, so a link to it goes to its very top */
+    scroll-margin-top: calc(var(--bar) * -1);
+  }
+  .process__stay {
+    position: sticky;
+    top: 0;
+    grid-template-columns: minmax(22rem, 5fr) 7fr;
+    align-items: center;
+    height: 100vh;
+  }
+  .process__chip {
+    --over: 0rem;
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 0;
+    width: 68%;
+    height: 100%;
+    background: none;
+  }
+  .process__words {
+    display: block;
+    position: relative;
+    padding-left: var(--gutter);
+    .title {
+      margin: 0;
+    }
+  }
+  .process ol {
+    margin: 1.8rem 0 0;
+  }
+}
+@media (min-width: 640px) and (max-height: 599.98px) {
+  .process__stay {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .process__words {
+    display: block;
+    grid-row: 1;
+    padding-inline: var(--gutter);
+    .title {
+      margin: 0;
+    }
+  }
+  .process ol {
+    margin: 1.8rem 0 0;
+  }
+  .process__chip {
+    --over: 0rem;
+    top: 12vh;
+    height: 80vh;
+    background: none;
+  }
+}
+
+/* ---- experience ---- */
+.experience {
+  margin-top: var(--between);
+}
+.slab {
+  display: block;
+  width: 100%;
+  max-height: 74svh;
+  aspect-ratio: 3 / 2;
+}
+.posts {
+  display: grid;
+  grid-template-columns: repeat(var(--across, 1), minmax(0, 1fr));
+  gap: 0 clamp(1.4rem, 2.1 * var(--vw), 2.6rem);
+  padding: clamp(0.5rem, 1.6 * var(--vw), 1.6rem) var(--gutter) 0;
+  > li {
+    /* slab, name, place and words each keep to one line across the row */
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+    margin-bottom: 2.8rem;
+  }
+  > li:last-child {
+    margin-bottom: 0;
+  }
+  .slab {
+    margin-bottom: 0.6rem;
+  }
+  h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+  }
+  blockquote .decode {
+    display: inline;
+  }
+  blockquote::before {
+    content: '\201C';
+  }
+  blockquote::after {
+    content: '\201D';
+  }
+}
+@media (min-width: 40rem) {
+  .posts {
+    --across: 2;
+  }
+}
+@media (min-width: 72rem) {
+  /* the last one holds a list and gets more room for it; its slab stays as large as the others */
+  .posts {
+    --more: 1.25;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr);
+    > li {
+      margin-bottom: 0;
+    }
+    > li:last-child .slab {
+      width: calc(100% / var(--more));
+    }
+  }
+}
+@media (min-width: 100rem) {
+  .posts {
+    --more: 1.5;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+  }
+}
+.posts__org {
+  margin-bottom: 0.7rem;
+  color: var(--soft);
+  font-size: 0.8438rem;
+}
+
+/* certificates by subject: a point for each, and its courses under it */
+.studies {
+  display: grid;
+  gap: 0.95rem;
+  font-size: 0.8438rem;
+  line-height: 1.45;
+  h4 {
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  ul {
+    display: grid;
+    gap: 0.4rem;
+  }
+  ul li {
+    position: relative;
+    padding-left: 1.15rem;
+    /* a small square, like the blocks everything here is made of */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.52em;
+      left: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      background: oklch(from var(--hue) var(--tall) c h);
+    }
+  }
+  ul ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin-top: 0.2rem;
+    li {
+      padding-left: 0.95rem;
+      &::before {
+        top: 0.58em;
+        width: 0.35rem;
+        height: 0.35rem;
+        border: 1px solid oklch(from var(--hue) var(--tall) c h);
+        background: none;
+      }
+    }
+  }
+  small {
+    color: var(--dim);
+    font-size: inherit;
+    white-space: nowrap;
+  }
+}
+
+/* ---- contact ---- */
+.contact {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: max(33rem, min(100svh - var(--bar), 62rem));
+  margin-top: var(--between);
+  overflow-x: clip;
+}
+.contact__stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.contact__words {
+  position: relative;
+  max-width: calc(min(30rem, 34 * var(--vw)) + var(--gutter));
+  padding: 1rem 0 0 var(--gutter);
+  h2 {
+    font-size: clamp(1.3rem, 1rem + 1.35 * var(--vw), 2.1rem);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    margin-block: 1.1rem 1.5rem;
+  }
+}
+/* laid over the picture: an arrow on each side of the figure and the name of the way below it. The figure stands at --at. */
+.ways {
+  --at: 63%;
+  /* the figure grows with the height of the screen, so the arrows move out with it */
+  --half: min(max(19rem, 38svh), 26 * var(--vw));
+  position: absolute;
+  inset: 0 auto 0 calc(var(--at) - var(--half));
+  width: calc(var(--half) * 2);
+  color: var(--lit);
+  text-shadow: var(--glow), var(--halo);
+  pointer-events: none;
+  > button {
+    position: absolute;
+    top: calc(46% - 1.5rem);
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 3rem;
+    pointer-events: auto;
+    &:first-child {
+      left: 0;
+    }
+    &:last-child {
+      right: 0;
+    }
+  }
+  .arrow {
+    width: 2.9rem;
+  }
+}
+.ways__names {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.2rem, 5.5%, 3.2rem);
+  left: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  /* the platform behind the names has bright rings: they slide over a band of dark glass that fades out at both ends. look.css keeps them light in both looks */
+  background: color-mix(in srgb, var(--night) 72%, transparent);
+  color: var(--lit);
+  text-shadow: var(--glow), var(--halo);
+  mask-image: linear-gradient(90deg, transparent, #000 24% 76%, transparent);
+  overflow: hidden;
+}
+.ways__strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.4rem;
+  align-items: center;
+  animation: slide 0.7s var(--ease) both;
+  a {
+    min-width: 9.5rem;
+    padding: 0.75rem 1.4rem;
+    background: color-mix(in srgb, var(--night) 45%, transparent);
+    text-align: center;
+    pointer-events: auto;
+  }
+  > span {
+    color: var(--ink);
+    text-shadow: none;
+    &:first-child {
+      text-align: right;
+    }
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(calc(var(--by, 0) * 10rem));
+  }
+}
+@media (max-width: 899.98px) {
+  .contact {
+    min-height: 50rem;
+  }
+  .contact__words {
+    max-width: 34rem;
+    padding-right: var(--gutter);
+  }
+  .contact__stage {
+    inset: auto 0 0;
+    height: 33rem;
+  }
+  .ways {
+    --at: 50%;
+    --half: min(50%, 17rem);
+    top: auto;
+    height: 33rem;
+  }
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+  padding: 3rem var(--gutter) 1.8rem;
+  font-size: 0.875rem;
+  h2,
+  .foot__name {
+    color: var(--lit);
+    text-shadow: var(--glow), var(--halo);
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--lit) 32%, transparent);
+    text-underline-offset: 0.35em;
+    overflow-wrap: anywhere;
+    &:hover {
+      color: var(--lit);
+      text-decoration-color: currentColor;
+      text-shadow: var(--glow), var(--halo);
+    }
+  }
+}
+.foot__end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  width: 100%;
+  padding-top: 1.4rem;
+}
+
+/* ---- where 3D cannot run ---- */
+[data-stage='off'] {
+  .process__chip {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .services::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: -1;
+      /* four quarters in the colours of the services: bright inside, dark stone outside (the colours of stage/ring.ts) */
+      --stone: clamp(18px, 2.4 * var(--vw), 34px);
+      width: min(38 * var(--vw), 64vh);
+      aspect-ratio: 1;
+      background:
+        radial-gradient(closest-side, transparent calc(100% - var(--stone)), rgb(14 16 22 / 0.72) 0),
+        conic-gradient(#9a78ff 25%, #2f9dff 0 50%, #1fd0a0 0 75%, #ff8a3c 0);
+      mask-image: radial-gradient(closest-side, transparent calc(100% - var(--stone) - 11px), #000 calc(100% - var(--stone) - 10px) calc(100% - 1px), transparent);
+      transform: translate(-50%, -50%);
+    }
+    .process__stay::before {
+      content: '';
+      position: absolute;
+      inset: 12% 0 12% auto;
+      width: 62%;
+      background: url('/chip.webp') 50% 50% / cover no-repeat;
+      mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    }
+    &[data-theme='light'] .process__stay::before {
+      background-color: var(--night);
+      background-image: url('/chip-light.webp');
+      background-blend-mode: multiply;
+    }
+  }
+  /* no figure between the arrows, so they move next to the names */
+  .contact {
+    min-height: 27rem;
+  }
+  .ways {
+    --half: min(50%, 15rem);
+    top: auto;
+    height: 5.4rem;
+    > button {
+      top: 1.2rem;
+    }
+  }
+  .ways__names {
+    bottom: 1.2rem;
+  }
+  @media (max-width: 34rem) {
+    .ways__strip > span {
+      visibility: hidden;
+    }
+  }
+}

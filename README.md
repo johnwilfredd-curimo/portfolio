@@ -16,3 +16,7 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## Style lab
+
+`npm run lab` opens a copy of the site with a bar of options for colors, places and lettering. How to add options and use them: [style-lab/README.md](style-lab/README.md).

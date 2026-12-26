@@ -1,0 +1,107 @@
+/* Words take the colour of the thing they belong to: a service its part of the ring, a tool its own logo, a heading its section.
+   --hue is that colour. Every one is brought to the same lightness, so that they read as one family: bright on the dark page, deep on the light one.
+   Running text, section headings and the name stay neutral. A browser that cannot do this sum shows the plain words. */
+:root {
+  --orange: #ff8a3c;
+  --violet: #9a78ff;
+  --blue: #2f9dff;
+  --green: #1fd0a0;
+  --amber: #ffb02e;
+  --pink: #ff6b93;
+  --tall: 0.8;
+}
+:root[data-theme='light'] {
+  --tall: 0.34;
+}
+
+/* a section, and every link to it */
+:is(#work, [href='#work']) {
+  --hue: var(--orange);
+}
+:is(#ml, [href='#ml']) {
+  --hue: var(--violet);
+}
+:is(#services, [href='#services'], #contact, [href='#contact']) {
+  --hue: var(--blue);
+}
+:is(#tools, [href='#tools']) {
+  --hue: var(--green);
+}
+:is(#process, [href='#process'], .foot) {
+  --hue: var(--amber);
+}
+:is(#experience, [href='#experience']) {
+  --hue: var(--pink);
+}
+/* lists that have no colours of their own go through the same ones */
+:is(.hero__role p, .facts div):nth-child(1),
+.process li:nth-child(1),
+.wall__row:nth-of-type(6n + 2) {
+  --hue: var(--orange);
+}
+:is(.hero__role p, .facts div):nth-child(2),
+.process li:nth-child(2),
+.wall__row:nth-of-type(6n + 3) {
+  --hue: var(--violet);
+}
+.process li:nth-child(3),
+.wall__row:nth-of-type(6n + 4) {
+  --hue: var(--blue);
+}
+:is(.hero__role p, .facts div):nth-child(3),
+.process li:nth-child(4),
+.wall__row:nth-of-type(6n + 5) {
+  --hue: var(--green);
+}
+.process li:nth-child(5),
+.wall__row:nth-of-type(6n) {
+  --hue: var(--amber);
+}
+.wall__row:nth-of-type(6n + 1) {
+  --hue: var(--pink);
+}
+.vault {
+  --hue: var(--tone);
+}
+
+:is(
+  .hero__role p,
+  .facts dd,
+  .title__mark,
+  .nav__links a:is([aria-current], :hover, :focus-visible),
+  .menu a,
+  .services__list :is(h3, a),
+  .tile--label,
+  .process li > span,
+  .process h3,
+  .posts h3,
+  .foot h2,
+  .foot__name,
+  .vault__title,
+  .vault__points li::before,
+  .vault__links a
+) {
+  color: oklch(from var(--hue) var(--tall) c h);
+}
+.process li[data-state='next'] > :is(h3, span) {
+  color: color-mix(in oklab, oklch(from var(--hue) var(--tall) c h) 55%, var(--dim));
+}
+.posts__org {
+  color: color-mix(in oklab, oklch(from var(--hue) var(--tall) c h) 45%, var(--soft));
+}
+/* names that lie on a coloured block keep a little more of the plain colour */
+.card__name {
+  color: color-mix(in oklab, oklch(from var(--tone) var(--tall) c h) 80%, var(--lit));
+}
+.tile:not(.tile--label) {
+  color: color-mix(in oklab, oklch(from var(--brand, var(--lit)) var(--tall) c h) 80%, var(--lit));
+}
+
+/* in the dark a coloured word glows in its colour */
+:root:not([data-theme='light'])
+  :is(.hero__role p, .facts dd, .title__mark, .nav__links a[aria-current], .services__list :is(h3, a), .process h3, .posts h3, .foot h2, .foot__name, .vault__title) {
+  text-shadow:
+    0 0 9px color-mix(in srgb, var(--hue) 55%, transparent),
+    0 0 24px color-mix(in srgb, var(--hue) 30%, transparent),
+    var(--halo);
+}

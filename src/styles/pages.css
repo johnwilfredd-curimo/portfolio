@@ -1,0 +1,55 @@
+/* Written by style-lab/build.mjs from the pages in looks.ts, not by hand. */
+:root[data-theme='light'][data-page='pure'] {
+  --night: #f7f8f9;
+  --shade: #fcfcfc;
+  --plate: rgb(5 7 11 / 0.08);
+  --plate-up: rgb(5 7 11 / 0.15);
+}
+:root[data-theme='light'][data-page='cool'] {
+  --night: #edf2f8;
+  --shade: #f5f9fc;
+  --plate: rgb(5 7 11 / 0.08);
+  --plate-up: rgb(5 7 11 / 0.15);
+}
+:root[data-theme='light'][data-page='warm'] {
+  --night: #f7f3e8;
+  --shade: #fcf9f2;
+  --plate: rgb(5 7 11 / 0.08);
+  --plate-up: rgb(5 7 11 / 0.15);
+}
+:root[data-theme='light'][data-page='pearl'] {
+  --night: #e5e7e9;
+  --shade: #eeeff0;
+  --plate: rgb(5 7 11 / 0.08);
+  --plate-up: rgb(5 7 11 / 0.15);
+}
+:root[data-theme='light'][data-page='sky'] {
+  --night: #c5d4ea;
+  --shade: #d6e2f2;
+  --plate: rgb(255 255 255 / 0.55);
+  --plate-up: rgb(255 255 255 / 0.85);
+}
+:root[data-theme='light'][data-page='lavender'] {
+  --night: #ddd9f0;
+  --shade: #e9e6f7;
+  --plate: rgb(255 255 255 / 0.55);
+  --plate-up: rgb(255 255 255 / 0.85);
+}
+:root[data-theme='light'][data-page='mint'] {
+  --night: #cfe8dd;
+  --shade: #dff1e9;
+  --plate: rgb(255 255 255 / 0.55);
+  --plate-up: rgb(255 255 255 / 0.85);
+}
+:root[data-theme='light'][data-page='blush'] {
+  --night: #f3dbdd;
+  --shade: #f9e8e9;
+  --plate: rgb(255 255 255 / 0.55);
+  --plate-up: rgb(255 255 255 / 0.85);
+}
+:root[data-theme='light'][data-page='sand'] {
+  --night: #ede1cd;
+  --shade: #f4ecde;
+  --plate: rgb(255 255 255 / 0.55);
+  --plate-up: rgb(255 255 255 / 0.85);
+}

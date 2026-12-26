@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+<!-- The look of the opening and of the light page: names from src/looks.ts. All the others are in the style lab (npm run lab, see style-lab/README.md). -->
+<html lang="en" data-theme="dark" data-first="violet" data-page="pure" data-place="ptc" data-name="narrow" data-tall="1" data-photo="2">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
@@ -15,20 +16,39 @@
       content="I build automations that save time and scale businesses. Zapier · Make · n8n · GoHighLevel · AI integrations."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://johnwilfredd-curimo.github.io/portfolio/" />
+    <meta property="og:image" content="https://johnwilfredd-curimo.github.io/portfolio/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="John in front of the name John Wilfredd Curimo in tall white letters, with a microchip built from stone blocks"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#09090b" />
+    <script>
+      // dark, unless this visitor chose the light look before
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Playfair+Display:ital,wght@0,500..900;1,500..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <script>
-      if (localStorage.getItem('theme') !== 'light') {
-        document.documentElement.classList.add('dark')
-      }
-    </script>
+    <!-- the letters of the name, for data-name="narrow"; written by style-lab/build.mjs -->
+    <link id="face-narrow" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,900&text=JOHN%20WILFREDD%20CURIMO&display=block" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p>
+        John Wilfredd Curimo, Workflow and AI Automation Specialist. This page needs JavaScript. You can write to
+        <a href="mailto:johnwilfreddcurimo.freelance@gmail.com">johnwilfreddcurimo.freelance@gmail.com</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
