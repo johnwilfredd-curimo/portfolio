@@ -174,7 +174,7 @@ export const mlProjects: MlProject[] = [
       { label: 'Code', href: 'https://github.com/johnwilfredd-curimo/health-insurance-premium-prediction' },
       {
         label: 'Notebook',
-        href: 'https://nbviewer.org/github/johnwilfredd-curimo/health-insurance-premium-prediction/blob/main/notebooks/health_insurance_premium_prediction.ipynb',
+        href: 'https://github.com/johnwilfredd-curimo/health-insurance-premium-prediction/blob/main/notebooks/health_insurance_premium_prediction.ipynb',
       },
     ],
   },
@@ -197,7 +197,7 @@ export const mlProjects: MlProject[] = [
       { label: 'Code', href: 'https://github.com/johnwilfredd-curimo/credit-risk-modelling' },
       {
         label: 'Notebook',
-        href: 'https://nbviewer.org/github/johnwilfredd-curimo/credit-risk-modelling/blob/main/notebooks/credit_risk_modelling.ipynb',
+        href: 'https://github.com/johnwilfredd-curimo/credit-risk-modelling/blob/main/notebooks/credit_risk_modelling.ipynb',
       },
     ],
   },
@@ -220,7 +220,7 @@ export const mlProjects: MlProject[] = [
       { label: 'Code', href: 'https://github.com/johnwilfredd-curimo/car-damage-detection' },
       {
         label: 'Notebook',
-        href: 'https://nbviewer.org/github/johnwilfredd-curimo/car-damage-detection/blob/main/notebooks/car_damage_detection.ipynb',
+        href: 'https://github.com/johnwilfredd-curimo/car-damage-detection/blob/main/notebooks/car_damage_detection.ipynb',
       },
     ],
   },
@@ -243,7 +243,7 @@ export const mlProjects: MlProject[] = [
       { label: 'Code', href: 'https://github.com/johnwilfredd-curimo/real-estate-rag-assistant' },
       {
         label: 'Notebook',
-        href: 'https://nbviewer.org/github/johnwilfredd-curimo/real-estate-rag-assistant/blob/main/notebooks/real_estate_rag.ipynb',
+        href: 'https://github.com/johnwilfredd-curimo/real-estate-rag-assistant/blob/main/notebooks/real_estate_rag.ipynb',
       },
     ],
   },

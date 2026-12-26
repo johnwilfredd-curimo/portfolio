@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process'
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
-import { colors, find, fontAt, heights, names, pages, photos, places } from '../src/looks.ts'
+import { colors, find, fontAt, heights, icons, names, pages, photos, places, texts } from '../src/looks.ts'
 import { rule } from './pages.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url)), here = (name) => fileURLToPath(new URL(name, import.meta.url)), read = (file) => readFileSync(file, 'utf8')
@@ -18,16 +18,22 @@ const write = (file, text) => {
   console.log(`${file} is up to date again`)
 }
 const page = read(root + 'index.html').replaceAll('\r', ''), look = Object.fromEntries([...page.match(/<html [^>]*>/)[0].matchAll(/data-(\w+)="([^"]*)"/g)].map(([, key, way]) => [key, way]))
-for (const [key, there] of Object.entries({ first: find(colors, look.first), page: find(pages, look.page), place: places.includes(look.place), name: find(names, look.name), tall: heights[look.tall], photo: photos[look.photo] }))
+for (const [key, there] of Object.entries({ first: find(colors, look.first), page: find(pages, look.page), place: places.includes(look.place), name: find(names, look.name), tall: heights[look.tall], photo: photos[look.photo], text: find(texts, look.text), icon: find(icons, look.icon) }))
   if (!there) {
     console.error(`index.html says data-${key}="${look[key]}", but src/looks.ts has nothing with that name.`)
     process.exit(1)
   }
 // a page colour has two sides: the moving background reads looks.ts, the style sheet needs plain colours
 write('src/styles/pages.css', `/* Written by style-lab/build.mjs from the pages in looks.ts, not by hand. */\n${Object.values(pages).flatMap(Object.entries).map(([name, [, colours]]) => rule(name, colours)).join('')}`)
-// the font of the name is fetched by the page itself, before any script runs
-const [, face] = find(names, look.name), link = face ? `    <!-- the letters of the name, for data-name="${look.name}"; written by style-lab/build.mjs -->\n    <link id="face-${look.name}" href="${fontAt(face.family, face.axes)}" rel="stylesheet" />\n` : ''
-write('index.html', page.replace(/ {4}<!-- the letters of the name[\s\S]*?(?= {2}<\/head>)|(?= {2}<\/head>)/, () => link))
+// The page itself fetches the icon of its tab and its fonts, before any script runs. The icon gets an address of its own for each drawing (Vite adds a part that is made from what is in it), or a browser would keep the one that it knows.
+const [, face] = find(names, look.name), [, font] = find(texts, look.text), icon = `/src/icons/${look.icon}`, links = [
+  // for browsers that cannot show the drawing, and for the home screen of a phone
+  ...(existsSync(root + icon + '.png') ? [`<link rel="icon" type="image/png" sizes="192x192" href="${icon}.png" />`, `<link rel="apple-touch-icon" href="${icon}.png" />`] : []),
+  `<link rel="icon" type="image/svg+xml" href="${icon}.svg" />`,
+  ...(font ? [`<link href="${font}" rel="stylesheet" />`] : []),
+  ...(face ? [`<link id="face-${look.name}" href="${fontAt(face)}" rel="stylesheet" />`] : []),
+]
+write('index.html', page.replace(/( {4}<!-- from here to the end of the head.*\n)[\s\S]*?(?= {2}<\/head>)/, (_, first) => first + links.map((l) => `    ${l}\n`).join('')))
 
 if (existsSync(out + 'index.html')) rmSync(out, { recursive: true })
 await build({ root, base: './', logLevel: 'error', build: { outDir: out, emptyOutDir: true, modulePreload: false, cssCodeSplit: false, rolldownOptions: { output: { format: 'iife', codeSplitting: false, entryFileNames: 'site.js', assetFileNames: '[name][extname]' } } } })
@@ -35,7 +41,6 @@ let html = read(out + 'index.html')
   .replace(/<script type="module"[^>]*><\/script>/g, '')
   .replace(/<link rel="stylesheet" crossorigin/g, '<link rel="stylesheet"')
   .replace('</body>', '  <script src="./site.js"></script>\n  </body>')
-  .replace('/portfolio/favicon.svg', './favicon.svg')
 
 if (!plain) {
   // the bar runs before the site, so that the page opens with what was chosen last time

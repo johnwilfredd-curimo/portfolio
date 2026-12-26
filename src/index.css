@@ -6,6 +6,7 @@
 @import './styles/vault.css';
 @import './styles/sections.css';
 @import './styles/hues.css';
+@import './styles/code.css';
 @import './styles/pages.css';
 
 @theme {

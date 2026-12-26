@@ -1,7 +1,7 @@
 // The bar of the style lab: every look of the site, to be tried on the site itself. build.mjs puts it into a copy of the site; the published site never has it.
 // The site reads nothing but the data-* attributes on <html>, which this bar changes, and --dock, the height that the bar takes from the first screen.
 import { line } from '../src/lib/letters.ts'
-import { colors, find, fontAt, heights, names, pages, photos, places } from '../src/looks.ts'
+import { colors, find, fontAt, heights, icons, names, pages, photos, places, texts } from '../src/looks.ts'
 import { hex, paint, shades, sky } from '../src/stage/colour.ts'
 import { rule } from './pages.js'
 
@@ -22,29 +22,33 @@ const ground = (way) => { const e = make('span', { className: 'art ground' }), {
 const parts = { t: ['Words', '<path d="M3 5h12M3 9h9M3 13h11M3 17h7"/>'], c: ['Chip', '<path d="M5 6h10v10H5zM7 3v3m3-3v3m3-3v3M7 16v3m3-3v3m3-3v3"/>'], p: ['Photo', '<circle cx="10" cy="7" r="3.4"/><path d="M3 19c.4-4.600 3-6.500 7-6.500s6.600 1.900 7 6.500"/>'] }
 const plan = (way) => make('span', { className: 'art plan', innerHTML: [...way].map((c) => `<svg viewBox="0 0 20 22">${parts[c][1]}</svg>`).join('') })
 const sizes = { narrow: 2.1, pixel: 2.2, serif: 1.95, poster: 1.7, stencil: 1.7 }
+const said = (way) => make('span', { className: 'art said', textContent: way === 'code' ? 'getInTouch()' : 'Get in Touch' })
+const drawings = import.meta.glob('../src/icons/*.svg', { query: '?raw', import: 'default', eager: true }), drawing = (way) => 'data:image/svg+xml,' + encodeURIComponent(drawings[`../src/icons/${way}.svg`])
+const icon = (way) => make('img', { className: 'art icon', src: drawing(way), alt: '' })
 const face = (way) => {
   const known = find(names, way), [family, weight] = known?.[1] ? [known[1].family, known[1].weight] : way.split(':')
   if (known && !known[1]) {
     const { path, width } = line('JOHN')
     return make('span', { className: 'art face', innerHTML: `<svg viewBox="0 0 ${width} 100"><path fill-rule="evenodd" d="${path}"/></svg>` })
   }
-  const e = make('span', { className: 'art face', textContent: 'JOHN' })
+  // a name that is written as code shows how it begins and ends
+  const e = make('span', { className: 'art face', textContent: known?.[1].text?.replace(/ ?wilfredd[ _]?curimo/i, '') ?? 'JOHN' })
   e.style.font = `${known?.[1].wide?.at(-1) ?? 'normal'} ${weight} ${sizes[way] ?? 1.5}rem/1 "${family}", sans-serif`
   return e
 }
 
 /* the fonts come when the list with them is opened for the first time */
-const letters = (family, axes) => make('link', { rel: 'stylesheet', href: fontAt(family, axes) })
+const sheet = (href) => make('link', { rel: 'stylesheet', href })
 let fetched = false
 const fetchFonts = () => {
   if (fetched) return
   fetched = true
-  for (const [, f] of Object.values(names).flatMap(Object.values)) if (f) document.head.append(letters(f.family, f.axes))
+  for (const [, f] of Object.values(names).flatMap(Object.values)) if (f) document.head.append(sheet(fontAt(f)))
 }
 /** The heaviest weight that a font of Google's library has, or 0 if there is no such font. */
 async function heaviest(family) {
   for (const weight of [900, 800, 700, 600, 500, 400]) {
-    const link = letters(family, weight === 400 ? '' : `wght@${weight}`), there = await new Promise((done) => {
+    const link = sheet(fontAt({ family, axes: weight === 400 ? '' : `wght@${weight}` })), there = await new Promise((done) => {
       link.onload = () => done(true)
       link.onerror = () => done(false)
       document.head.append(link)
@@ -64,6 +68,14 @@ try {
 const ownPage = document.head.appendChild(make('style'))
 const free = (all) => { let n = 1; while (Object.values(all).includes(`My color ${n}`)) n++; return `My color ${n}` }
 
+/* what an option needs besides its word on <html> */
+const fetchWords = (way) => {
+  const font = find(texts, way)[1]
+  if (font && ![...document.querySelectorAll('link')].some((l) => l.href === font)) document.head.append(sheet(font))
+}
+const tab = document.querySelector('link[rel="icon"][type="image/svg+xml"]')
+for (const other of document.querySelectorAll('link[rel="icon"]')) if (other !== tab) other.remove()
+
 const numbered = (all) => Object.fromEntries(all.map((name, i) => [i, [name]]))
 const groups = [
   { key: 'first', keep: 'jc-shades', name: 'JC color', art: strip, lists: colors, under: 0, add: addColour },
@@ -72,6 +84,8 @@ const groups = [
   { key: 'name', keep: 'jc-name', name: 'Name style', art: face, lists: names, under: 1, add: addFont, open: fetchFonts },
   { key: 'tall', keep: 'jc-tall', name: 'Name height', lists: { 'How tall the letters are': numbered(heights) } },
   { key: 'photo', keep: 'jc-photo', name: 'Photo height', lists: { 'Where the head is': numbered(photos) } },
+  { key: 'text', keep: 'jc-text', name: 'Text style', art: said, lists: texts, set: fetchWords },
+  { key: 'icon', keep: 'jc-icon', name: 'Tab icon', art: icon, lists: icons, set: (way) => (tab.href = drawing(way)) },
 ]
 
 const PLUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>', CROSS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>'
@@ -130,13 +144,14 @@ for (const g of groups) {
     if (!(way in all())) way = live[g.key]
     if (g.key === 'page') ownPage.textContent = own.page[way] ? rule(way, way) : ''
     root.dataset[g.key] = way
-    now.replaceChildren(...(g.art && g.key !== 'name' ? [g.art(way)] : []), make('b', { textContent: all()[way][0].replace(/ \(.*/, '') }))
+    g.set?.(way)
+    now.replaceChildren(...(g.art && g.key !== 'name' && g.key !== 'text' ? [g.art(way)] : []), make('b', { textContent: all()[way][0].replace(/ \(.*/, '') }))
     press()
     keep(g.keep, way)
     if (!picked) return
-    // every choice shows its effect: the light look for its background, the top of the page for all the others
+    // every choice shows its effect: the light look for its background, the page where it is for its words, the opening for all the others
     if (g.key === 'page') { if (root.dataset.theme !== 'light') document.querySelector('.mode')?.click() }
-    else if (scrollY > innerHeight * 0.3) scrollTo({ top: 0 })
+    else if (!g.set && scrollY > innerHeight * 0.3) scrollTo({ top: 0 })
   }
   const option = (way, name) => {
     const b = make('button', { type: 'button', onclick: () => g.show(way, true) }, ...(g.art ? [g.art(way)] : []), make('span', { textContent: name }), ...(way === live[g.key] ? [make('small', { textContent: 'live' })] : []))
@@ -171,6 +186,7 @@ for (const g of groups) {
   back.setAttribute('aria-label', `${g.name}: the one before`)
   next.setAttribute('aria-label', `${g.name}: the next one`)
   const group = make('div', { className: 'choices__group' }, back, middle, next, list)
+  group.dataset.of = g.key
   middle.onclick = () => {
     const open = list.hidden
     shut()

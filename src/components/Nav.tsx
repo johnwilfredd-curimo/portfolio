@@ -36,23 +36,23 @@ export function Nav() {
       <nav aria-label="Sections" className="nav__links">
         {sections.map((s) => (
           <a key={s.id} href={`#${s.id}`} className="corners" aria-current={active === s.id ? 'true' : undefined} {...touch}>
-            <Decode text={s.label} />
+            <Decode text={s.label} as=".camelCase" />
           </a>
         ))}
       </nav>
       <SoundSwitch />
       <ModeSwitch />
       <button type="button" className="nav__more corners" aria-haspopup="dialog" onClick={() => setOpen(true)} {...touch}>
-        <Decode text="Menu" />
+        <Decode text="Menu" as="camelCase()" />
       </button>
       <dialog ref={menu} className="menu" aria-label="Sections" onClose={() => setOpen(false)}>
         <button type="button" className="menu__close corners" onClick={() => menu.current?.close()} {...touch}>
-          {open && <Decode text="Close" />}
+          {open && <Decode text="Close" as="camelCase()" />}
         </button>
         <nav aria-label="Sections">
           {sections.map((s, i) => (
             <a key={s.id} href={`#${s.id}`} onClick={() => menu.current?.close()} {...touch}>
-              {open ? <Decode text={s.label} delay={i * 0.05} time={0.4} /> : s.label}
+              {open ? <Decode text={s.label} as=".camelCase" delay={i * 0.05} time={0.4} /> : s.label}
             </a>
           ))}
         </nav>

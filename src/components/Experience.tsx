@@ -75,8 +75,8 @@ function Studies({ groups }: { groups: NonNullable<Entry['groups']> }) {
           <ul role="list">
             {g.items.map((s) => (
               <li key={s.name} data-decode>
-                <Decode text={s.name} delay={0.4} />
-                {'\u00a0· '}
+                <Decode text={s.name} as="'text'," delay={0.4} />
+                <span className="studies__dot">{'\u00a0· '}</span>
                 <small>{s.by}</small>
                 {s.parts && (
                   <ul role="list">
@@ -98,19 +98,19 @@ export function Experience() {
   return (
     <section id="experience" className="experience">
       <div className="head">
-        <Title>Experience & Credentials</Title>
+        <Title as="class PascalCase {">Experience & Credentials</Title>
       </div>
       <ul className="posts" role="list">
         {entries.map((e, i) => {
-          const words = e.text && <Decode text={e.text} delay={0.2 + i * 0.1} torch />
+          const said = figures[i] === 'quote', words = e.text && <Decode text={said ? `\u201C${e.text}\u201D` : e.text} delay={0.2 + i * 0.1} torch />
           return (
             <li key={e.initials} data-decode style={{ '--hue': marks[figures[i]].tone } as CSSProperties}>
               <Slab mark={figures[i]} />
               <h3>
-                <Decode text={e.name} delay={0.1 + i * 0.1} />
+                <Decode text={e.name} as="camelCase()" delay={0.1 + i * 0.1} />
               </h3>
               <p className="posts__org">{tidy(e.org)}</p>
-              {e.groups ? <Studies groups={e.groups} /> : figures[i] === 'quote' ? <blockquote>{words}</blockquote> : <p>{words}</p>}
+              {e.groups ? <Studies groups={e.groups} /> : said ? <blockquote>{words}</blockquote> : <p>{words}</p>}
             </li>
           )
         })}

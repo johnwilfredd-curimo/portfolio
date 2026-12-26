@@ -1,4 +1,4 @@
-/* Every look that the opening and the light page can have.
+/* Every look that the site can have: the opening, the light page, the words and the icon in the browser tab.
    The site shows the one whose names stand on <html> in index.html. The style lab shows them all, to choose from (npm run lab, see style-lab/README.md).
    A new variation is one more line here: a short name of its own, then its name in the lab and what it is made of. */
 
@@ -52,8 +52,8 @@ export const pages: Groups<[name: string, sky: string]> = {
   },
 }
 
-/** A font of Google's library, all of them open source. axes: what else it can do. The rest has one value for each of the three heights: wide, how wide its letters are set, and tall, how much they are stretched. */
-export type Face = { family: string; weight: number; axes?: string; wide?: string[]; tall?: number[] }
+/** A font of Google's library, all of them open source. axes: what else it can do. text: how the name is written, if not in plain capitals; a new line can begin before its second and its third word. The rest has one value for each of the three heights: wide, how wide its letters are set, and tall, how much they are stretched. */
+export type Face = { family: string; weight: number; axes?: string; text?: string; wide?: string[]; tall?: number[] }
 /** The letters of the name (data-name). The first one is the site's own drawing, in lib/letters.ts. */
 export const names: Groups<[name: string, face?: Face]> = {
   Technical: {
@@ -70,10 +70,39 @@ export const names: Groups<[name: string, face?: Face]> = {
     serif: ['Thin serif', { family: 'Instrument Serif', weight: 400, tall: [0.86, 1, 1.15] }],
     published: ['Old site', { family: 'Playfair Display', weight: 800, axes: 'wght@800' }],
   },
+  // the way a program writes a name
+  Code: {
+    constant: ['Constant', { family: 'JetBrains Mono', weight: 800, axes: 'wght@800', text: 'JOHN_WILFREDD_CURIMO', tall: [1, 1.4, 1.8] }],
+    tag: ['Tag', { family: 'Fira Code', weight: 700, axes: 'wght@700', text: '<John Wilfredd Curimo/>', tall: [1, 1.4, 1.8] }],
+    string: ['String', { family: 'Source Code Pro', weight: 900, axes: 'wght@900', text: "'John Wilfredd Curimo'", tall: [1, 1.4, 1.8] }],
+    function: ['Function', { family: 'JetBrains Mono', weight: 800, axes: 'wght@800', text: 'johnWilfreddCurimo()', tall: [1, 1.4, 1.8] }],
+  },
 }
 
-/** Where a font comes from: with no more than the letters of the name, which makes it small and quick. */
-export const fontAt = (family: string, axes?: string) => `https://fonts.googleapis.com/css2?family=${family.replaceAll(' ', '+')}${axes ? ':' + axes : ''}&text=JOHN%20WILFREDD%20CURIMO&display=block`
+/** Where a font comes from: with no more than the letters of the name and of the mark, which makes it small and quick. */
+export const fontAt = ({ family, axes, text }: Pick<Face, 'family' | 'axes' | 'text'>) =>
+  `https://fonts.googleapis.com/css2?family=${family.replaceAll(' ', '+')}${axes ? ':' + axes : ''}&text=${encodeURIComponent(text ? text + 'JC' : 'JOHN WILFREDD CURIMO')}&display=block`
+
+/** How the words of the page are written (data-text), and the font that they need: plain, or as a program would say them, in the colours of an editor (lib/code.ts and styles/code.css). */
+export const texts: Groups<[name: string, font?: string]> = {
+  'The words of the page': {
+    plain: ['Plain'],
+    code: ['Code', 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap'],
+  },
+}
+
+/** The icon in the browser tab (data-icon): the drawing with this name in src/icons. */
+export const icons: Groups<[name: string]> = {
+  'In the browser tab': {
+    chip: ['Chip'],
+    darkchip: ['Dark chip'],
+    node: ['Node'],
+    cursor: ['Cursor'],
+    braces: ['Braces'],
+    stone: ['Stone chip'],
+    letters: ['Letters of the name'],
+  },
+}
 
 /** What stands where in the opening, from left to right (data-place): t the words, c the chip, p the photo. */
 export const places = ['tcp', 'tpc', 'ctp', 'cpt', 'pct', 'ptc']

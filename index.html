@@ -1,9 +1,8 @@
 <!doctype html>
-<!-- The look of the opening and of the light page: names from src/looks.ts. All the others are in the style lab (npm run lab, see style-lab/README.md). -->
-<html lang="en" data-theme="dark" data-first="violet" data-page="pure" data-place="ptc" data-name="narrow" data-tall="1" data-photo="2">
+<!-- The look of the site: names from src/looks.ts. All the others are in the style lab (npm run lab, see style-lab/README.md). -->
+<html lang="en" data-theme="dark" data-first="violet" data-page="pure" data-place="ptc" data-name="narrow" data-tall="1" data-photo="2" data-text="plain" data-icon="letters">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>John Wilfredd Curimo — Workflow and AI Automation Specialist</title>
     <meta
@@ -38,7 +37,10 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <!-- the letters of the name, for data-name="narrow"; written by style-lab/build.mjs -->
+    <!-- from here to the end of the head: written by style-lab/build.mjs from the names on <html> -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/src/icons/letters.png" />
+    <link rel="apple-touch-icon" href="/src/icons/letters.png" />
+    <link rel="icon" type="image/svg+xml" href="/src/icons/letters.svg" />
     <link id="face-narrow" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,900&text=JOHN%20WILFREDD%20CURIMO&display=block" rel="stylesheet" />
   </head>
   <body>

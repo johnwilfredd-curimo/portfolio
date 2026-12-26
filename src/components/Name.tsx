@@ -38,7 +38,8 @@ const Letters = ({ lines }: { lines: Line[] }) =>
       <path key={i} d={l.path} fillRule="evenodd" transform={`translate(${l.x} ${l.y}) scale(1 ${l.tall})`} />
     ) : (
       <text key={i} transform={`translate(${l.x} ${l.y}) scale(1 ${l.tall})`} style={l.font}>
-        {l.text}
+        {/* the signs of a name that is written as code have a colour of their own */}
+        {l.text.split(/([^\w ]+|_)/).map((part, n) => (n % 2 ? <tspan key={n} className="name__sign">{part}</tspan> : part))}
       </text>
     ),
   )

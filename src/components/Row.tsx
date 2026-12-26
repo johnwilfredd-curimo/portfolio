@@ -237,7 +237,7 @@ export function Row({ items, wide = false, label }: { items: Item[]; wide?: bool
               <img className="card__still" src={item.img.src} alt="" loading="lazy" width={item.img.width} height={item.img.height} />
               <canvas aria-hidden="true" />
               <span className="card__name">
-                <Decode text={item.name} />
+                <Decode text={item.name} as="'text'," />
               </span>
               <span className="card__tag">
                 <svg viewBox="0 0 10 10" aria-hidden="true">
@@ -252,7 +252,7 @@ export function Row({ items, wide = false, label }: { items: Item[]; wide?: bool
       <p className="row__hint">
         <span>Drag to see more. Tap any project to open it, with sound.</span>
         <button type="button" className="row__pause" aria-pressed={paused} onClick={() => setPaused(!paused)} {...touch}>
-          <Decode text={paused ? 'Move the row' : 'Pause the row'} />
+          <Decode text={paused ? 'Move the row' : 'Pause the row'} as="camelCase()" />
         </button>
       </p>
     </div>

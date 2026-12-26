@@ -11,6 +11,7 @@ import { Tools } from './components/Tools'
 import { Vault } from './components/Vault'
 import { Warm } from './components/Warm'
 import { automationItems, mlItems, type Item } from './content'
+import { Coded, useCoded } from './lib/code'
 import { OpenProject, type From } from './lib/open'
 
 const items = [...automationItems, ...mlItems]
@@ -25,6 +26,7 @@ const write = (how: 'pushState' | 'replaceState', state: unknown, address: strin
 }
 
 function App() {
+  const coded = useCoded()
   const [open, setOpen] = useState<{ item: Item; from?: From } | null>(() => {
     const item = named()
     return item ? { item } : null
@@ -57,7 +59,7 @@ function App() {
     setOpen(null)
   }, [])
 
-  return (
+  const page = (
     <OpenProject value={show}>
       <a href="#work" className="skip">
         Skip to the projects
@@ -78,6 +80,7 @@ function App() {
       {open && <Vault item={open.item} from={open.from} onStep={step} onClose={close} />}
     </OpenProject>
   )
+  return <Coded value={coded}>{page}</Coded>
 }
 
 export default App

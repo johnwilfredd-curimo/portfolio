@@ -6,7 +6,7 @@ export function Automations() {
   return (
     <section id="work" className="projects">
       <div className="head">
-        <Title>Automation Projects</Title>
+        <Title as="const CONSTANT_CASE = [">Automation Projects</Title>
         <p className="note">
           <Decode text="Self-directed practice and course/certification projects; not commissioned client work." torch />
         </p>
@@ -20,7 +20,7 @@ export function MlProjects() {
   return (
     <section id="ml" className="projects">
       <div className="head">
-        <Title>Machine Learning & Generative AI Projects</Title>
+        <Title as="const CONSTANT_CASE = [">Machine Learning & Generative AI Projects</Title>
         <p>
           <Decode
             torch

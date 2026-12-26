@@ -100,13 +100,13 @@ export function Services() {
     <section id="services" className="services">
       <canvas ref={canvas} className="services__ring" aria-hidden="true" />
       <div className="head">
-        <Title>Services</Title>
+        <Title as="function camelCase() {">Services</Title>
       </div>
       <ul className="services__list" ref={list} onPointerLeave={() => setPick(-1)}>
         {services.map((s, i) => (
           <li key={s.title} data-decode style={{ '--hue': tones[QUARTER[i]] } as CSSProperties} onPointerEnter={(e) => e.pointerType === 'mouse' && setPick(i)}>
             <h3>
-              <Decode text={s.title} delay={0.2 + i * 0.1} />
+              <Decode text={s.title} as="camelCase()" delay={0.2 + i * 0.1} />
             </h3>
             <p>
               <Decode text={s.desc} delay={0.3 + i * 0.1} torch />
@@ -114,7 +114,7 @@ export function Services() {
             {i === 3 && (
               <a href="#tools" {...touch}>
                 <span aria-hidden="true">/// </span>
-                <Decode text="And more" />
+                <Decode text="And more" as="...camelCase" />
                 <span className="sr-only">: the tools behind these services</span>
               </a>
             )}

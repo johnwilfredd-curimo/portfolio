@@ -16,27 +16,31 @@ export type Drawing = { width: number; height: number; foot: number; lines: Line
 export type Drawings = { one: Drawing; two: Drawing; three: Drawing; apart?: Drawing }
 type Letters = { name: Drawings; mark: Drawing }
 
-const NAME = 'John Wilfredd Curimo'
+const NAME = 'JOHN WILFREDD CURIMO'
+/** The name on one, two and three lines. A new one begins before the second and the third word, whatever stands between them. */
+const broken = (text: string) => {
+  const [first, second, last] = text.split(/(?=wilfredd|curimo)/i)
+  return [[text], [first + second, last], [first, second, last]].map((lines) => lines.map((l) => l.trim()))
+}
 const root = document.documentElement
 const between = () => root.dataset.photo === '3' && root.dataset.place?.[0] === 'p'
-const WORDS = [[NAME], ['John Wilfredd', 'Curimo'], ['John', 'Wilfredd', 'Curimo']]
 type Make = (words: string[], extra: number) => Drawing
 /** make draws some lines, with this much of the extra height. The name gets the most lines that do not make it too high for its width. */
-function name(make: Make): Drawings {
-  const fit = (from: number, extra: number, most: number) => {
+function name(make: Make, text = NAME): Drawings {
+  const lines = broken(text), fit = (from: number, extra: number, most: number) => {
     for (let i = from; i > 0; i--) {
-      const d = make(WORDS[i], extra)
+      const d = make(lines[i], extra)
       if (d.height / d.width <= most) return d
     }
-    return make(WORDS[0], extra)
+    return make(lines[0], extra)
   }
-  return { one: make(WORDS[0], 1), two: fit(1, 0.7, 0.36), three: fit(2, 0.5, 0.66), ...(between() && { apart: parted(make) }) }
+  return { one: make(lines[0], 1), two: fit(1, 0.7, 0.36), three: fit(2, 0.5, 0.66), ...(between() && { apart: parted(make, lines) }) }
 }
 /** How much of the width the head gets. */
 const ROOM = 0.145
 /** One line with room for the head after the first word. The letters get narrower for it, not lower. */
-function parted(make: Make): Drawing {
-  const words = NAME.split(' ').map((w) => make([w], 1)), whole = make(WORDS[0], 1), all = words.reduce((sum, w) => sum + w.width, 0), space = (whole.width - all) / 2
+function parted(make: Make, [one, , three]: string[][]): Drawing {
+  const words = three.map((w) => make([w], 1)), whole = make(one, 1), all = words.reduce((sum, w) => sum + w.width, 0), space = (whole.width - all) / 2
   const width = (all + space) / (1 - ROOM), k = width / whole.width
   let from = 0
   const lines = words.flatMap((w, i) => {
@@ -46,7 +50,7 @@ function parted(make: Make): Drawing {
   })
   return { width, height: whole.height * k, foot: whole.foot * k, lines }
 }
-const both = (letters: Make, mark = letters): Letters => ({ name: name(letters), mark: mark(['JC'], 0) })
+const both = (letters: Make, mark = letters, text?: string): Letters => ({ name: name(letters, text), mark: mark(['JC'], 0) })
 
 const own = (step: number) =>
   both((words, extra) => {
@@ -56,13 +60,13 @@ const own = (step: number) =>
 
 const sheets = new Map<string, Promise<unknown>>()
 /** The style sheet of a font, once. index.html already has the one for the style of the site. */
-function sheet(id: string, { family, axes }: Face) {
+function sheet(id: string, face: Face) {
   let there = sheets.get(id)
   if (!there) {
     there = document.getElementById(id)
       ? Promise.resolve()
       : new Promise((done) => {
-          const link = Object.assign(document.createElement('link'), { id, rel: 'stylesheet', href: fontAt(family, axes) })
+          const link = Object.assign(document.createElement('link'), { id, rel: 'stylesheet', href: fontAt(face) })
           link.onload = link.onerror = done
           document.head.append(link)
         })
@@ -72,13 +76,13 @@ function sheet(id: string, { family, axes }: Face) {
 }
 
 async function set(key: string, face: Face, step: number) {
-  const { family, weight } = face, most = (face.tall ?? TALL)[step], ctx = document.createElement('canvas').getContext('2d')!
+  const { family, weight, text = NAME } = face, capitals = text === NAME, most = (face.tall ?? TALL)[step], ctx = document.createElement('canvas').getContext('2d')!
   await sheet(`face-${key}`, face)
-  if (!(await document.fonts.load(`${weight} 100px "${family}"`, 'JOHN')).length) throw new Error(family + ' did not load')
+  if (!(await document.fonts.load(`${weight} 100px "${family}"`, text)).length) throw new Error(family + ' did not load')
   const letters = (wide: string): Make => (words, extra) => {
     ctx.font = `${wide} ${weight} 100px "${family}"`
-    const tall = 1 + (most - 1) * extra, cap = ctx.measureText('H').actualBoundingBoxAscent, made = words.map((w) => ({ text: w.toUpperCase(), ink: ctx.measureText(w.toUpperCase()) }))
-    const over = Math.max(...made.map((l) => l.ink.actualBoundingBoxAscent)), under = Math.max(...made.map((l) => l.ink.actualBoundingBoxDescent)), pitch = cap + Math.max(cap * 0.16, under + cap * 0.04)
+    const tall = 1 + (most - 1) * extra, cap = ctx.measureText('H').actualBoundingBoxAscent, made = words.map((w) => ({ text: w, ink: ctx.measureText(w) }))
+    const over = Math.max(...made.map((l) => l.ink.actualBoundingBoxAscent)), under = Math.max(...made.map((l) => l.ink.actualBoundingBoxDescent)), pitch = capitals ? cap + Math.max(cap * 0.16, under + cap * 0.04) : over + under + cap * 0.08
     return {
       width: Math.max(...made.map((l) => l.ink.actualBoundingBoxLeft + l.ink.actualBoundingBoxRight)),
       height: (over + pitch * (words.length - 1) + made.at(-1)!.ink.actualBoundingBoxDescent) * tall,
@@ -87,7 +91,7 @@ async function set(key: string, face: Face, step: number) {
     }
   }
   // the mark is too small for letters as narrow as those of the name can be
-  return both(letters(face.wide?.[step] ?? 'normal'), letters('normal'))
+  return both(letters(face.wide?.[step] ?? 'normal'), letters('normal'), text)
 }
 
 /** What stands on <html>: a name from looks.ts, or a font as the style lab writes it, such as "Bebas Neue:700". Nothing for the site's own capitals. */

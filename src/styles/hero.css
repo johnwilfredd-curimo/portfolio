@@ -95,6 +95,10 @@
   width: 0;
   height: 0;
 }
+/* the signs of a name that is written as code, such as < and _ */
+.name__sign {
+  fill: oklch(from var(--violet) var(--tall) c h);
+}
 .name__lines .name__band {
   opacity: 0;
 }

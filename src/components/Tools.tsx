@@ -100,21 +100,21 @@ export function Tools() {
   return (
     <section id="tools" className="tools">
       <div className="head">
-        <Title>Tools & Technologies</Title>
+        <Title as="const CONSTANT_CASE = {">Tools & Technologies</Title>
       </div>
       <div className="wall" ref={wall}>
         <div className="wall__light" ref={light} aria-hidden="true" />
         {toolGroups.map((g, i) => (
           <div key={g.label} role="group" aria-labelledby={`tools-${i}`} className="wall__row">
             <h3 className="tile tile--label" id={`tools-${i}`} data-decode>
-              <Decode text={g.label} />
+              <Decode text={g.label} as="'text': [" />
             </h3>
             <ul role="list">
               {g.tools.map((t) => (
                 <li key={t.name} className="tile" style={{ '--brand': glow(t) } as CSSProperties} data-decode>
                   <Logo tool={t} />
                   <span>
-                    <Decode text={t.name} />
+                    <Decode text={t.name} as="'text'," />
                   </span>
                 </li>
               ))}

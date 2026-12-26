@@ -77,13 +77,13 @@ export function Process() {
           <canvas ref={canvas} />
         </div>
         <div className="process__words">
-          <Title>My Process</Title>
+          <Title as="async function camelCase() {">My Process</Title>
           <ol ref={list} onPointerLeave={() => setPick(-1)}>
             {steps.map((s, i) => (
               <li key={s.num} data-decode data-state={i === active ? 'now' : i < active ? 'past' : 'next'} onPointerEnter={(e) => e.pointerType === 'mouse' && setPick(i)}>
                 <span aria-hidden="true">{s.num}</span>
                 <h3>
-                  <Decode text={s.title} />
+                  <Decode text={s.title} as="await camelCase();" />
                 </h3>
                 <p>
                   <Decode text={s.desc} torch />

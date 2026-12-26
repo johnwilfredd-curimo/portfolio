@@ -377,15 +377,6 @@
     font-size: 1.0625rem;
     letter-spacing: -0.015em;
   }
-  blockquote .decode {
-    display: inline;
-  }
-  blockquote::before {
-    content: '\201C';
-  }
-  blockquote::after {
-    content: '\201D';
-  }
 }
 @media (min-width: 40rem) {
   .posts {

@@ -304,7 +304,7 @@ export function Vault({ item, from, onStep, onClose }: { item: Item; from?: From
           <button type="button" className="vault__enter" ref={call} onClick={enter}>
             <Decode text={item.tag.split(' · ')[0].toUpperCase()} delay={COME + 0.15} time={0.3} />
             <br />
-            <Decode text={matchMedia('(pointer: coarse)').matches ? 'TAP TO EXPLORE' : 'CLICK TO EXPLORE'} delay={COME + 0.25} time={0.35} />
+            <Decode text={matchMedia('(pointer: coarse)').matches ? 'TAP TO EXPLORE' : 'CLICK TO EXPLORE'} as="camelCase()" delay={COME + 0.25} time={0.35} />
           </button>
         </div>
       )}
@@ -318,10 +318,10 @@ export function Vault({ item, from, onStep, onClose }: { item: Item; from?: From
         <nav className="vault__steps" aria-label="Other projects">
           <button type="button" onClick={() => step(-1)} {...touch}>
             <Arrow back />
-            <Decode text="Previous" />
+            <Decode text="Previous" as="camelCase()" />
           </button>
           <button type="button" onClick={() => step(1)} {...touch}>
-            <Decode text="Next" />
+            <Decode text="Next" as="camelCase()" />
             <Arrow />
           </button>
         </nav>
@@ -331,7 +331,7 @@ export function Vault({ item, from, onStep, onClose }: { item: Item; from?: From
         <SoundSwitch />
         <ModeSwitch />
         <button type="button" className="vault__close corners" onClick={leave} {...touch}>
-          <Decode text="Close" />
+          <Decode text="Close" as="camelCase()" />
         </button>
       </div>
     </dialog>
@@ -346,7 +346,7 @@ function Details({ item }: { item: Item }) {
         <span aria-hidden="true" className="title__mark">
           //////
         </span>
-        <Decode text={item.name} time={0.5} />
+        <Decode text={item.name} as="const CONSTANT_CASE = {" time={0.5} />
       </h2>
       <p className="vault__stack">
         <Decode text={tidy(item.group === 'ml' ? item.tag : item.stack.join(' · '))} delay={0.15} time={0.4} torch />
@@ -384,7 +384,7 @@ function Details({ item }: { item: Item }) {
             <li key={l.href}>
               <a href={l.href} target="_blank" rel="noreferrer" {...touch}>
                 <span aria-hidden="true">/// </span>
-                <Decode text={l.label} delay={1.1 + i * 0.08} />
+                <Decode text={l.label} as="camelCase()" delay={1.1 + i * 0.08} />
                 <span className="sr-only"> of {item.name}, opens in a new tab</span>
               </a>
             </li>

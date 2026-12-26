@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { use, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { Coded, written } from '../lib/code'
 import { shifted } from '../lib/scramble'
 import { onSight } from '../lib/sight'
 import { sound } from '../lib/sound'
@@ -21,7 +22,7 @@ type Props = {
  * Text whose letters start as other signs and count down to the right ones, left to right: when it first comes on screen, when it changes, and when the link, the button or the part marked data-decode that it is in is pointed at.
  * Screen readers get the plain text while it runs; before and after there is only the text itself.
  */
-export function Decode({ text, delay = 0, time, torch = false, heard = false }: Props) {
+function Live({ text, delay = 0, time, torch = false, heard = false }: Props) {
   const live = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(() => {
@@ -100,14 +101,31 @@ export function Decode({ text, delay = 0, time, torch = false, heard = false }: 
   )
 }
 
+/** The words themselves, or what a program would say instead where the page is written as code. as: how it says it, see lib/code.ts. */
+export function Decode({ as, ...p }: Props & { as?: string }) {
+  if (!use(Coded) || !as) return <Live {...p} />
+  const [before, words, after] = written(as, p.text)
+  return (
+    <>
+      <span className="sr-only">{p.text}</span>
+      <span aria-hidden="true" className={/^['"]/.test(words) ? 'code code--text' : 'code'} style={{ '--room': `${before.length}ch` } as CSSProperties}>
+        {before && <span className={/\w/.test(before) ? 'code__word' : 'code__sign'}>{before}</span>}
+        {/* words with a light over them are a block of their own, so what ends them belongs to them */}
+        <Live {...p} text={p.torch ? words + after : words} />
+        {after && !p.torch && <span className="code__sign">{after}</span>}
+      </span>
+    </>
+  )
+}
+
 /** A section heading, marked the way a comment is marked in code. */
-export function Title({ children, id }: { children: string; id?: string }) {
+export function Title({ children, id, as }: { children: string; id?: string; as?: string }) {
   return (
     <h2 className="title" id={id} data-decode>
       <span aria-hidden="true" className="title__mark">
         //////
       </span>
-      <Decode text={children} heard />
+      <Decode text={children} as={as} heard />
     </h2>
   )
 }

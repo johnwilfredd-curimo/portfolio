@@ -1,0 +1,197 @@
+/* The words of the page as a program would say them, in the colours of an editor: data-text="code" on <html>, see looks.ts.
+   What stands around a heading, a button or a name comes from the `as` of its <Decode>. Running text becomes a comment here, with // before every line. */
+:root[data-text='code'] {
+  /* the font comes with the option, see looks.ts. Its signs are as wide as those of the plain page, so nothing moves */
+  --font-sans: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  .title__mark,
+  .card__tag svg,
+  .studies__dot,
+  :is(.services__list, .vault__links) a > span[aria-hidden]:first-child {
+    display: none;
+  }
+
+  /* const, function, await and the names of values; words in quotes; figures. The rest keeps the colour that it has on the plain page */
+  .code__word {
+    --hue: var(--violet);
+  }
+  .code--text,
+  .studies ul ul li {
+    --hue: var(--green);
+  }
+  .facts div {
+    --hue: var(--orange);
+  }
+  .code__word,
+  .code--text > .decode,
+  .studies ul ul li {
+    color: oklch(from var(--hue) var(--tall) c h);
+  }
+  .card__name .decode {
+    color: inherit;
+  }
+  .code__sign {
+    color: var(--soft);
+  }
+  .code :is(.code__word, .code__sign) {
+    white-space: pre-wrap;
+  }
+
+  /* what stands before words with a light over them; the words begin after it */
+  .code:has(> .decode--torch) {
+    position: relative;
+    display: block;
+    > .code__word {
+      position: absolute;
+    }
+    > .decode {
+      text-indent: var(--room);
+    }
+  }
+
+  /* running text: a comment. --in and --down: what the plain page has around it */
+  .hero__hello,
+  .hero__hint,
+  .facts dt,
+  .head > p,
+  .note,
+  .row__hint > span,
+  .services__list p,
+  .process li p,
+  .posts__org,
+  .posts > li > :is(p, blockquote),
+  .studies h4,
+  .contact__words p,
+  .vault__text > p,
+  .vault__points li,
+  .foot :is(h2, p) {
+    position: relative;
+    padding-left: calc(var(--in, 0px) + 3ch);
+    &::before {
+      content: '//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//';
+      /* nothing for a screen reader to say */
+      content: '//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//\A//' / '';
+      position: absolute;
+      inset: var(--down, 0px) auto 0 var(--in, 0px);
+      overflow: hidden;
+      color: var(--dim);
+      white-space: pre;
+    }
+  }
+  .hero__hint {
+    position: absolute;
+  }
+  /* narrower than on the plain page, so that the signs have room too */
+  .facts dt {
+    max-width: 14.5ch;
+    font-size: 0.75rem;
+    @media (min-width: 100rem) {
+      max-width: 17.5ch;
+      font-size: 0.8125rem;
+    }
+  }
+  .note--after {
+    --in: var(--gutter);
+  }
+  .row__hint > span {
+    text-align: left;
+  }
+  /* one line, and what stands beside or under it is a link */
+  .foot__end {
+    --down: 1.4rem;
+    &::before {
+      content: '//';
+      content: '//' / '';
+    }
+  }
+  /* as high as its words, not as its row */
+  .posts > li > :is(p, blockquote) {
+    align-self: start;
+  }
+
+  /* certificates: words in quotes, and who gave them as a comment behind */
+  .studies ul {
+    /* each one still fits on its line, with the signs */
+    font-size: 0.82rem;
+  }
+  .studies ul li {
+    padding-left: 0;
+    &::before {
+      all: unset;
+    }
+  }
+  .studies ul ul li {
+    &::before {
+      content: "'" / '';
+    }
+    &::after {
+      content: "'," / '';
+    }
+  }
+  .studies small::before {
+    content: ' // ' / '';
+  }
+  .card__tag::before {
+    content: '//' / '';
+    color: var(--dim);
+  }
+  .switch__word,
+  .ways__strip > span {
+    text-transform: lowercase;
+  }
+  .ways__strip > span::after {
+    content: '()' / '';
+  }
+
+  /* on a phone: the longest title on one line (46 signs, each 0.6 of its size), and what a figure counts on two */
+  @media (max-width: 39.99rem) {
+    .hero__role {
+      font-size: clamp(0.72rem, (100 * var(--vw) - 2 * var(--gutter)) / 27.8, 0.8438rem);
+    }
+    .facts {
+      gap: 1rem;
+      dt {
+        max-width: 17.5ch;
+        font-size: 0.72rem;
+      }
+    }
+  }
+  /* a low window: the signs take room from the introduction, and it may not get a line more */
+  @media (min-width: 48rem) and (min-aspect-ratio: 1 / 1) and (max-height: 44rem) {
+    .hero__hello {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+  }
+  /* the statement keeps its two lines */
+  @media (min-width: 48rem) and (min-aspect-ratio: 1 / 1) and (min-height: 30rem) {
+    .hero__line {
+      font-size: calc(var(--words) / 22.6);
+    }
+  }
+
+  /* what a heading opens is closed again, in the room before the next section */
+  :is(.projects, .services, .tools, .process, .experience) {
+    position: relative;
+    &::after {
+      content: '}' / '';
+      position: absolute;
+      top: calc(100% + 0.8rem);
+      left: var(--gutter);
+      color: var(--soft);
+      font-size: clamp(1.3rem, 1rem + 1.3 * var(--vw), 2.1rem);
+      line-height: 1.2;
+    }
+  }
+  .projects::after {
+    content: '];' / '';
+  }
+  .tools::after,
+  .vault__text::after {
+    content: '};' / '';
+  }
+  .vault__text::after {
+    color: var(--soft);
+    font-size: 1.2rem;
+  }
+}

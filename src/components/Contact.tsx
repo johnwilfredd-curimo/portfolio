@@ -115,13 +115,13 @@ export function Contact() {
         <canvas ref={canvas} className="contact__stage" aria-hidden="true" />
         <div className="contact__words">
           <h2>
-            <Decode text="Let's automate something meaningful together." time={0.9} heard />
+            <Decode text="Let's automate something meaningful together." as='"text";' time={0.9} heard />
           </h2>
           <p>
             <Decode text="I'm available for freelance automation projects and collaborations." delay={0.3} torch />
           </p>
           <a className="button button--main corners" href={`mailto:${EMAIL}`} {...touch}>
-            <Decode text="Get in Touch" delay={0.5} />
+            <Decode text="Get in Touch" as="camelCase()" delay={0.5} />
           </a>
         </div>
         <div className="ways" role="group" aria-label="Ways to get in touch">
@@ -132,7 +132,7 @@ export function Contact() {
             <div className="ways__strip" key={at} style={{ '--by': by } as CSSProperties}>
               <span aria-hidden="true">{ways[(at + ways.length - 1) % ways.length].label}</span>
               <a href={now.href} className="corners" {...(out ? { target: '_blank', rel: 'noreferrer' } : {})} {...touch}>
-                <Decode text={now.label} time={0.4} />
+                <Decode text={now.label} as="camelCase()" time={0.4} />
                 {out && <span className="sr-only">, opens in a new tab</span>}
               </a>
               <span aria-hidden="true">{ways[(at + 1) % ways.length].label}</span>
@@ -154,18 +154,18 @@ export function Contact() {
           <ul>
             <li>
               <a href={`mailto:${EMAIL}`} {...touch}>
-                <Decode text={EMAIL} />
+                <Decode text={EMAIL} as="'text'," />
               </a>
             </li>
             <li>
               <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" {...touch}>
-                <Decode text="LinkedIn" />
+                <Decode text="LinkedIn" as="'text'," />
                 <span className="sr-only">, opens in a new tab</span>
               </a>
             </li>
             <li>
               <a href={UPWORK_URL} target="_blank" rel="noreferrer" {...touch}>
-                <Decode text="Upwork Profile" />
+                <Decode text="Upwork Profile" as="'text'," />
                 <span className="sr-only">, opens in a new tab</span>
               </a>
             </li>
@@ -174,7 +174,7 @@ export function Contact() {
         <p className="foot__end">
           © {new Date().getFullYear()} John Wilfredd Curimo
           <a href="#top" {...touch}>
-            <Decode text="Back to top" />
+            <Decode text="Back to top" as="camelCase()" />
           </a>
         </p>
       </footer>

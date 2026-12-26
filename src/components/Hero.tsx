@@ -20,7 +20,7 @@ const root = document.documentElement
 const place = () => root.dataset.place ?? 'tcp'
 const watch = (f: () => void) => {
   const eye = new MutationObserver(f)
-  eye.observe(root, { attributes: true, attributeFilter: ['data-place', 'data-photo'] })
+  eye.observe(root, { attributes: true, attributeFilter: ['data-place', 'data-photo', 'data-text'] })
   return () => eye.disconnect()
 }
 
@@ -58,7 +58,7 @@ export function Hero() {
   const view = useRef<HTMLDivElement>(null), facts = useRef<HTMLDListElement>(null), line = useRef<HTMLParagraphElement>(null), hello = useRef<HTMLParagraphElement>(null), go = useRef<HTMLDivElement>(null)
   const state = useRef({ built: 0, x: 0, y: 0, links: 0, at: { x: 0, y: 0, r: 1 } }), [drawn, setDrawn] = useState(false), { name, ready } = useLetters()
   // with reduced motion nothing but this would draw the scene again in its new place
-  useSyncExternalStore(watch, () => `${root.dataset.place} ${root.dataset.photo}`)
+  useSyncExternalStore(watch, () => `${root.dataset.place} ${root.dataset.photo} ${root.dataset.text}`)
 
   const canvas = useStage(({ engine, out, canvas, w, h, ratio, t, dt, still }) => {
     const c = (chip.current ??= new Chip()), s = state.current, wide = w / h
@@ -142,13 +142,13 @@ export function Hero() {
         <Name />
         <div className="hero__role">
           <p>
-            <Decode text="// Workflow and AI Automation Specialist" delay={0.3} />
+            <Decode text="// Workflow and AI Automation Specialist" as="role: 'text'," delay={0.3} />
           </p>
           <p>
-            <Decode text="// Electronics Engineer" delay={0.42} />
+            <Decode text="// Electronics Engineer" as="also: 'text'," delay={0.42} />
           </p>
           <p>
-            <Decode text="// Philippines" delay={0.54} />
+            <Decode text="// Philippines" as="base: 'text'," delay={0.54} />
           </p>
         </div>
         <dl className="facts" ref={facts}>
@@ -165,14 +165,14 @@ export function Hero() {
           <img ref={me} className="hero__me" src={`${import.meta.env.BASE_URL}profile.webp`} width={900} height={1172} alt="John Wilfredd Curimo" fetchPriority="high" />
         </div>
         <p className="hero__line" ref={line}>
-          <Decode text="I build automations that save time and scale businesses." delay={0.35} time={0.85} torch />
+          <Decode text="I build automations that save time and scale businesses." as="return 'text';" delay={0.35} time={0.85} torch />
         </p>
         <div className="hero__go" ref={go}>
           <a className="button button--main corners" href="#contact" {...touch}>
-            <Decode text="Get in Touch" delay={0.5} />
+            <Decode text="Get in Touch" as="camelCase()" delay={0.5} />
           </a>
           <a className="button corners" href="#work" {...touch}>
-            <Decode text="View all projects" delay={0.6} />
+            <Decode text="View all projects" as="camelCase()" delay={0.6} />
           </a>
         </div>
       </div>
