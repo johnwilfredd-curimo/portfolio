@@ -100,35 +100,43 @@ export const figures = {
     },
   },
 
-  /** a cacao pod turns while a ring of light reads it from end to end */
+  /** a cacao pod turns while a ring of light reads it from end to end; then one of three lamps says how ripe it is */
   cacao: {
     loop: 7,
+    wide: true,
     tone: '#f08a2a',
     beats: [0.6, 3.1, 5.2],
     draw(t, b, lamps) {
       const scan = t < 5.2 ? Math.cos((t / 5.2) * Math.PI * 2) * 1.2 : 1.2, done = flash(t, 5.2, 0.7), yaw = t * (Math.PI * 2 / 10 / 7) * 3
-      const lean = spin(Z, 0.16)
+      // it lies on its side, with the stem on the left
+      const lay = spin(Z, Math.PI / 2 + 0.1), at = (x: number, y: number, z: number): V3 => {
+        const p = place(lay, [x, y, z])
+        return [p[0], p[1] + 0.2, p[2]]
+      }
       for (let i = 0; i < 10; i++) {
         const a = (i / 10) * Math.PI * 2 + yaw
         for (let j = 0; j < 13; j++) {
           const v = (j - 6) / 6.4, y = v * 1.22, r = 0.56 * (1 - Math.abs(v) ** 2.3) ** 0.72 * (1 - v * 0.14) + 0.02
           const slope = Math.atan2(-0.9 * v * Math.abs(v), 1), near = Math.exp(-(((y - scan) / 0.13) ** 2))
-          const at = place(lean, [Math.sin(a) * r, y, Math.cos(a) * r]), q = turn(lean, turn(spin(Y, a), spin(X, -slope)))
+          const q = turn(lay, turn(spin(Y, a), spin(X, -slope)))
           // green at the stem, golden in the middle, red at its tip
           const ripe = clamp(0.5 - v * 0.62 + (hash(i * 7 + j * 3) - 0.5) * 0.3), own = ripe < 0.5 ? mixHue(LEAF, GOLD, ripe * 2) : mixHue(GOLD, EMBER, ripe * 2 - 1)
-          b.add(at, [0.05 + r * 0.2, 0.105, 0.085], { q, r: 0.05, tone: 0.36 + 0.2 * hash(i * 13 + j), seed: hash(i * 5 + j), glow: near * 1.1 * (t < 5.2 ? 1 : 0) + done * 0.7, hue: own })
+          b.add(at(Math.sin(a) * r, y, Math.cos(a) * r), [0.05 + r * 0.2, 0.105, 0.085], { q, r: 0.05, tone: 0.36 + 0.2 * hash(i * 13 + j), seed: hash(i * 5 + j), glow: near * 1.1 * (t < 5.2 ? 1 : 0) + done * 0.7, hue: own })
         }
       }
-      const stem = place(lean, [0, 1.42, 0])
-      b.add(stem, [0.05, 0.16, 0.05], { q: turn(lean, spin(Z, 0.25)), r: 0.045, tone: 0.4, hue: BARK })
+      b.add(at(0, 1.42, 0), [0.05, 0.16, 0.05], { q: turn(lay, spin(Z, 0.25)), r: 0.045, tone: 0.4, hue: BARK })
       if (t < 5.3) {
         for (let i = 0; i < 40; i++) {
           const a = (i / 40) * Math.PI * 2
-          b.add([Math.sin(a) * 0.86, scan, Math.cos(a) * 0.86], [0.07, 0.014, 0.014], { q: spin(Y, a), r: 0.014, glow: 3, hue: LIME })
+          b.add(at(Math.sin(a) * 0.78, scan, Math.cos(a) * 0.78), [0.064, 0.014, 0.014], { q: turn(lay, spin(Y, a)), r: 0.014, glow: 3, hue: LIME })
         }
-        lamps.push([0.4, scan, 0.9, 0.5, 2, LIME])
+        const p = at(0.4, scan, 0.9)
+        lamps.push([p[0], p[1], p[2], 0.5, 2, LIME])
       }
-      for (let i = 0; i < 5; i++) b.add([(i - 2) * 0.2, -1.42, 0.2], [0.07, 0.03, 0.07], { r: 0.03, tone: 0.4, glow: t > 5.2 && i === 3 ? 2.4 * smooth(5.2, 5.4, t) * (1 - smooth(6.6, 7, t)) : 0.03, hue: mixHue(LEAF, EMBER, i / 4) })
+      // unripe, ripe, overripe: on the right, clear of the label on the card
+      const say = smooth(5.2, 5.4, t) * (1 - smooth(6.6, 7, t))
+      ;[LEAF, GOLD, EMBER].forEach((own, i) => b.add([0.64 + i * 0.34, -0.84, 0.3], [0.13, 0.035, 0.08], { r: 0.03, tone: 0.4, glow: i === 1 ? 0.03 + 2.4 * say : 0.03, hue: own }))
+      lamps.push([0.98, -0.6, 0.6, 0.4, 1.6 * say, GOLD])
     },
   },
 

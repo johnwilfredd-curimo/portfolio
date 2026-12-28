@@ -7,12 +7,13 @@
     <title>John Wilfredd Curimo — Workflow and AI Automation Specialist</title>
     <meta
       name="description"
-      content="Portfolio of John Wilfredd Curimo, Workflow and AI Automation Specialist and Electronics Engineer. Workflow automation with Zapier, Make, n8n, and GoHighLevel, AI integrations, and embedded ML."
+      content="Portfolio of John Wilfredd Curimo, Workflow and AI Automation Specialist and AI/ML Engineer. Workflow automation with Zapier, Make, and n8n, AI integrations, and embedded ML."
     />
+    <link rel="canonical" href="https://johnwilfredd-curimo.github.io/portfolio/" />
     <meta property="og:title" content="John Wilfredd Curimo — Workflow and AI Automation Specialist" />
     <meta
       property="og:description"
-      content="I build automations that save time and scale businesses. Zapier · Make · n8n · GoHighLevel · AI integrations."
+      content="I build automations that save time and scale businesses. Zapier · Make · n8n · AI integrations."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://johnwilfredd-curimo.github.io/portfolio/" />
@@ -31,6 +32,11 @@
         if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
       } catch {}
     </script>
+    <script>
+      // The build writes the text of the site into the page (pages/). With scripts it stays out of sight, unless one of them cannot be loaded.
+      document.documentElement.dataset.js = ''
+      addEventListener('error', (e) => e.target.tagName === 'SCRIPT' && delete document.documentElement.dataset.js, true)
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -45,12 +51,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <p>
-        John Wilfredd Curimo, Workflow and AI Automation Specialist. This page needs JavaScript. You can write to
-        <a href="mailto:johnwilfreddcurimo.freelance@gmail.com">johnwilfreddcurimo.freelance@gmail.com</a>.
-      </p>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

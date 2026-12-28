@@ -12,6 +12,24 @@ export const EMAIL = 'johnwilfreddcurimo.freelance@gmail.com'
 export const LINKEDIN_URL = 'https://linkedin.com/in/john-wilfredd-curimo'
 export const UPWORK_URL = 'https://www.upwork.com/freelancers/~019045ea45c7cb58d4'
 
+/** Sentences of the page that belong to no list. The page shows them, and the build writes them into its readable copy (pages/). */
+export const words = {
+  name: 'John Wilfredd Curimo',
+  role: 'Workflow and AI Automation Specialist',
+  also: 'AI/ML Engineer',
+  place: 'Philippines',
+  line: 'I build automations that save time and scale businesses.',
+  hello:
+    "Hi, I'm a Workflow and AI Automation Specialist and AI/ML Engineer. I help businesses eliminate repetitive work by designing reliable, scalable workflows with Make, n8n, and Zapier, augmented with Python, API integrations, and AI-\u2060powered logic.",
+  workNote: 'Self-directed practice and course/certification projects; not commissioned client work.',
+  mlIntro:
+    'CacaousTech runs on a handheld device. The other four are served two ways over one shared module: a Streamlit app for people, a FastAPI service for software, with a committed Postman suite covering the response contract and its validation failures.',
+  mlNote:
+    "CacaousTech is my engineering thesis, built by a team of five. The other four are rebuilds of Codebasics course projects. The briefs and the three ML datasets are the course's; the Q&A assistant uses public CFPB guides in place of the course's articles. The lifecycle structure, analysis, evaluation, serving layer, API, tests and deployment are mine. Self-directed learning projects, not commissioned client work. The live demos sleep when idle and may take a moment to wake.",
+  contact: "Let's automate something meaningful together.",
+  offer: "I'm available for freelance automation projects and collaborations.",
+}
+
 export type Automation = {
   tool: string
   name: string
@@ -29,7 +47,10 @@ export type MlProject = {
   img: Image
   alt: string
   points: string[]
-  tryThis: string
+  /** what one run passes through, in order */
+  run?: string[]
+  /** for a project with a live demo */
+  tryThis?: string
   stack: string[]
   links: { label: string; href: string }[]
 }
@@ -47,7 +68,7 @@ export const sections = [
 export const stats = [
   { value: '12+', label: 'Automation Projects Built' },
   { value: '15+', label: 'Apps & APIs Integrated' },
-  { value: '4', label: 'Automation Platforms' },
+  { value: '3', label: 'Automation Platforms' },
 ]
 
 export const featured: Featured[] = [
@@ -59,11 +80,11 @@ export const featured: Featured[] = [
     alt: 'n8n workflow canvas for the AI voice receptionist with booking, update, and cancel flows',
   },
   {
-    name: 'CacaousTech',
-    desc: 'Handheld cacao pod maturity classification device tested in the field.',
-    subtitle: 'Embedded ML Classifier',
-    img: image('cacaoustech', 896, 634),
-    alt: 'Handheld cacao pod maturity classification device tested in the field',
+    name: 'Automated Lead Enrichment',
+    desc: 'Real-time webhook workflow that enriches leads via the Apollo API, scores and prioritizes them into paths, logs to Google Sheets, alerts the sales team in Slack, and drafts AI outreach emails.',
+    subtitle: 'Lead Scoring · Zapier',
+    img: image('zapier-leads', 524, 832),
+    alt: 'Zapier workflow that enriches a new lead, scores it and alerts the sales team',
   },
   {
     name: 'Asana CRM Lead Management',
@@ -155,6 +176,22 @@ export const automations: Automation[] = [
 ]
 
 export const mlProjects: MlProject[] = [
+  {
+    name: 'CacaousTech',
+    subtitle: 'Embedded ML · engineering thesis',
+    img: image('cacaoustech', 896, 634),
+    alt: 'Handheld device clamped around cacao pods that still hang on the tree, in four photos',
+    points: [
+      'Tells a farmer whether a cacao pod is unripe, ripe or overripe while it still hangs on the tree.',
+      'Tested on 100 pods at a cacao farm, each cut open afterwards to check. It got 94 right, and five of the six misses were between ripe and overripe.',
+      'It all runs on a small chip, without internet. The trained model was too big for it, so I quantized it to fit.',
+      'Switching the amplifiers off between readings took the battery from 3.2 to 5.3 hours, on average over 30 full runs.',
+      'Built by a team of five. I led it and wrote the software.',
+    ],
+    run: ['Ultrasonic wave', 'Cacao pod', 'Sensor', 'FFT', 'Neural network', 'Unripe, ripe or overripe'],
+    stack: ['Arduino Portenta H7', 'TensorFlow Lite Micro', 'Python', 'C++'],
+    links: [],
+  },
   {
     name: 'Health Insurance Premium Prediction',
     subtitle: 'Regression · segmented model',
@@ -252,7 +289,7 @@ export const mlProjects: MlProject[] = [
 export const services = [
   {
     title: 'Workflow Automation',
-    desc: 'End-to-end automations with Zapier, Make, n8n, and GoHighLevel that eliminate repetitive work.',
+    desc: 'End-to-end automations with Zapier, Make, and n8n that eliminate repetitive work.',
   },
   {
     title: 'AI Integration',
@@ -260,7 +297,7 @@ export const services = [
   },
   {
     title: 'CRM & Lead Management',
-    desc: 'GoHighLevel setups, lead scoring, and automated follow-up sequences that convert.',
+    desc: 'Asana CRM setups, lead scoring, and automated follow-up sequences that convert.',
   },
   {
     title: 'API & Custom Integrations',
@@ -284,7 +321,7 @@ export type Study = { name: string; by: string; parts?: string[] }
 export const studies: { subject: string; items: Study[] }[] = [
   {
     subject: 'Degree',
-    items: [{ name: 'BS Electronics & Communications Engineering', by: "Dean's Lister" }],
+    items: [{ name: 'BS Electronics Engineering', by: "Dean's Lister" }],
   },
   {
     subject: 'Machine Learning & AI',
@@ -369,7 +406,7 @@ const automationFigures: Record<string, FigureName> = {
   'Order Webhook Processing System': 'gate',
   'AI Customer Feedback Pipeline': 'voices',
 }
-const mlFigures: FigureName[] = ['heart', 'gauge', 'car', 'house']
+const mlFigures: FigureName[] = ['cacao', 'heart', 'gauge', 'car', 'house']
 
 /** the featured three come first, then the rest in their usual order */
 export const automationItems: Item[] = [
@@ -381,8 +418,9 @@ export const automationItems: Item[] = [
     slug: slug(p.name),
     code: `PORTFOLIO_AU_${String(i + 1).padStart(2, '0')}`,
     name: p.name,
-    tag: known?.tool ?? 'Embedded ML',
-    figure: automationFigures[p.name] ?? 'cacao',
+    tag: known?.tool ?? '',
+    // one without a scene of its own borrows this one
+    figure: automationFigures[p.name] ?? 'stages',
     summary: [p.desc],
     run: known?.stops,
     stack: (p.subtitle || known?.tool || '').split(' · '),
@@ -400,6 +438,7 @@ export const mlItems: Item[] = mlProjects.map((p, i) => ({
   tag: p.subtitle,
   figure: mlFigures[i],
   summary: p.points,
+  run: p.run,
   tryThis: p.tryThis,
   stack: p.stack,
   links: p.links,

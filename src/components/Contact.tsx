@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { EMAIL, LINKEDIN_URL, UPWORK_URL } from '../content'
+import { EMAIL, LINKEDIN_URL, UPWORK_URL, words } from '../content'
 import { sound, touch } from '../lib/sound'
 import { ray, stageOff, useStage } from '../lib/stage'
 import { pointer } from '../lib/ticker'
@@ -115,10 +115,10 @@ export function Contact() {
         <canvas ref={canvas} className="contact__stage" aria-hidden="true" />
         <div className="contact__words">
           <h2>
-            <Decode text="Let's automate something meaningful together." as='"text";' time={0.9} heard />
+            <Decode text={words.contact} as='"text";' time={0.9} heard />
           </h2>
           <p>
-            <Decode text="I'm available for freelance automation projects and collaborations." delay={0.3} torch />
+            <Decode text={words.offer} delay={0.3} torch />
           </p>
           <a className="button button--main corners" href={`mailto:${EMAIL}`} {...touch}>
             <Decode text="Get in Touch" as="camelCase()" delay={0.5} />
@@ -145,9 +145,11 @@ export function Contact() {
       </section>
       <footer className="foot">
         <div>
-          <p className="foot__name">John Wilfredd Curimo</p>
-          <p>Workflow and AI Automation Specialist & Electronics Engineer</p>
-          <p>Philippines</p>
+          <p className="foot__name">{words.name}</p>
+          <p>
+            {words.role} & {words.also}
+          </p>
+          <p>{words.place}</p>
         </div>
         <div>
           <h2>Let's Connect</h2>
@@ -172,7 +174,7 @@ export function Contact() {
           </ul>
         </div>
         <p className="foot__end">
-          © {new Date().getFullYear()} John Wilfredd Curimo
+          © {new Date().getFullYear()} {words.name}
           <a href="#top" {...touch}>
             <Decode text="Back to top" as="camelCase()" />
           </a>

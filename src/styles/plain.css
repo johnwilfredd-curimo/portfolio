@@ -1,0 +1,42 @@
+/* The text of the site as the build writes it into index.html (pages/Home.tsx), for visitors without scripts. With scripts the site takes its place, and until then it stays out of sight. */
+html[data-js] .plain {
+  display: none;
+}
+.plain {
+  max-width: 78ch;
+  margin-inline: auto;
+  padding: 3rem var(--gutter) 6rem;
+  section {
+    margin-top: 4rem;
+  }
+  article {
+    margin-top: 2rem;
+  }
+  h1 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  h3 {
+    font-size: 1.05rem;
+  }
+  :is(p, ul, ol, blockquote) {
+    margin-top: 0.8rem;
+  }
+  :is(ul, ol) {
+    padding-left: 1.4rem;
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  a {
+    color: var(--lit);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    overflow-wrap: anywhere;
+  }
+}

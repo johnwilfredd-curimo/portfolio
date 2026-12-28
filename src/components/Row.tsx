@@ -42,7 +42,7 @@ const NET = 0.74
 /** A curved row of small moving scenes. It drifts by itself, can be dragged, and each one opens. */
 export function Row({ items, wide = false, label }: { items: Item[]; wide?: boolean; label: string }) {
   const root = useRef<HTMLDivElement>(null), openProject = useOpenProject(), [paused, setPaused] = useState(false), halted = useRef(false)
-  // four wide scenes need a second round to fill a very wide screen
+  // five wide scenes need a second round to fill a very wide screen
   const cards = wide ? [...items, ...items] : items
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export function Row({ items, wide = false, label }: { items: Item[]; wide?: bool
 
   useEffect(() => {
     const el = root.current!, all = [...el.querySelectorAll<HTMLElement>('.card')], views = all.map((c) => c.querySelector('canvas')!), pens = views.map((v) => v.getContext('2d')!)
-    let made: Engine | null = null, at = wide ? 0.4 : 0.1, speed = 0, held: { x: number; id: number; moved: number } | null = null, goal: number | null = null, seen = false, stop: (() => void) | undefined
+    let made: Engine | null = null, at = wide ? 0.04 : 0.1, speed = 0, held: { x: number; id: number; moved: number } | null = null, goal: number | null = null, seen = false, stop: (() => void) | undefined
     let step = 0.2, radius = 900, w = 0, h = 0, pw = 0, ph = 0, round = 0, reach = 1, over = -1
     const gone: (boolean | undefined)[] = []
     const lines = all.map((_, i) => new Drift(i * 7 + (wide ? 60 : 3), wide ? 10 : 8, wide ? [1.75, 0.95, 1.2] : [1.05, 1.35, 1]))

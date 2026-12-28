@@ -1,5 +1,5 @@
 import { useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react'
-import { stats } from '../content'
+import { stats, words as said } from '../content'
 import { useLetters } from '../lib/faces'
 import { sound, touch } from '../lib/sound'
 import { ray, useStage } from '../lib/stage'
@@ -142,13 +142,13 @@ export function Hero() {
         <Name />
         <div className="hero__role">
           <p>
-            <Decode text="// Workflow and AI Automation Specialist" as="role: 'text'," delay={0.3} />
+            <Decode text={`// ${said.role}`} as="role: 'text'," delay={0.3} />
           </p>
           <p>
-            <Decode text="// Electronics Engineer" as="also: 'text'," delay={0.42} />
+            <Decode text={`// ${said.also}`} as="also: 'text'," delay={0.42} />
           </p>
           <p>
-            <Decode text="// Philippines" as="base: 'text'," delay={0.54} />
+            <Decode text={`// ${said.place}`} as="base: 'text'," delay={0.54} />
           </p>
         </div>
         <dl className="facts" ref={facts}>
@@ -162,10 +162,10 @@ export function Hero() {
           ))}
         </dl>
         <div className="hero__room">
-          <img ref={me} className="hero__me" src={`${import.meta.env.BASE_URL}profile.webp`} width={900} height={1172} alt="John Wilfredd Curimo" fetchPriority="high" />
+          <img ref={me} className="hero__me" src={`${import.meta.env.BASE_URL}profile.webp`} width={900} height={1172} alt={said.name} fetchPriority="high" />
         </div>
         <p className="hero__line" ref={line}>
-          <Decode text="I build automations that save time and scale businesses." as="return 'text';" delay={0.35} time={0.85} torch />
+          <Decode text={said.line} as="return 'text';" delay={0.35} time={0.85} torch />
         </p>
         <div className="hero__go" ref={go}>
           <a className="button button--main corners" href="#contact" {...touch}>
@@ -177,12 +177,7 @@ export function Hero() {
         </div>
       </div>
       <p className="hero__hello" ref={hello}>
-        <Decode
-          delay={0.5}
-          time={1.5}
-          torch
-          text={"Hi, I'm a Workflow and AI Automation Specialist and Electronics Engineer. I help businesses eliminate repetitive work by designing reliable, scalable workflows with Make, n8n, Zapier, and GoHighLevel, augmented with Python, API integrations, and AI-\u2060powered logic."}
-        />
+        <Decode text={said.hello} delay={0.5} time={1.5} torch />
       </p>
       <p className="hero__hint" ref={hint}>
         <Decode text="Move over the chip, or tap it." delay={2} />

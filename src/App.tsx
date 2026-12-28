@@ -41,6 +41,12 @@ function App() {
     return () => removeEventListener('popstate', sync)
   }, [])
 
+  // A link from outside may name a section (…/#work). The browser looks for it before the page is written, so go there now. Back and Reload keep their place.
+  useEffect(() => {
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    if (visit?.type === 'navigate' && !named()) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   const show = useCallback((item: Item, from?: From) => {
     write('pushState', { project: true }, `#${item.slug}`)
     setOpen({ item, from })

@@ -8,6 +8,7 @@
 @import './styles/hues.css';
 @import './styles/code.css';
 @import './styles/pages.css';
+@import './styles/plain.css';
 
 @theme {
   --font-sans: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;

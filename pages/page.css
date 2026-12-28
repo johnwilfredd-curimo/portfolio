@@ -1,0 +1,279 @@
+/* The pages of single projects: the look of the site without its scripts. make.tsx puts src/styles/look.css and pages.css before it, so the colours are those of the site. */
+
+:root {
+  --gutter: clamp(1.1rem, 3.6vw, 3.5rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tall: 0.8;
+}
+:root[data-theme='light'] {
+  --tall: 0.34;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--night);
+  color: var(--soft);
+  font: 500 clamp(100%, 50% + 0.5vw, 137.5%) / 1.55 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  scrollbar-color: color-mix(in srgb, var(--soft) 45%, var(--night)) var(--night);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+body {
+  font-size: 0.9063rem;
+  text-wrap: pretty;
+}
+.page {
+  /* the project's colour, as bright as every coloured word of the site */
+  --own: oklch(from var(--hue) var(--tall) c h);
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+::selection {
+  background: var(--lit);
+  color: var(--night);
+}
+:focus-visible {
+  outline: 2px solid var(--lit);
+  outline-offset: 4px;
+}
+
+/* four thin brackets, as on the buttons of the site */
+.corners {
+  --bracket: 8px;
+  position: relative;
+  &::before,
+  &::after {
+    --line: linear-gradient(var(--lit) 0 0);
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      var(--line) var(--at) 0 / var(--bracket) 1px,
+      var(--line) var(--at) 0 / 1px var(--bracket),
+      var(--line) var(--at) 100% / var(--bracket) 1px,
+      var(--line) var(--at) 100% / 1px var(--bracket);
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease);
+    pointer-events: none;
+  }
+  &::before {
+    --at: 0%;
+  }
+  &::after {
+    --at: 100%;
+  }
+  @media (hover: hover) {
+    &:hover {
+      --bracket: 14px;
+    }
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+  .corners {
+    padding-inline: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
+/* the letters of the name on the home page */
+h1 {
+  margin: clamp(1.4rem, 3.2vw, 3rem) 0 0 -0.02em;
+  color: var(--lit);
+  font: var(--weight) clamp(3.6rem, min(19vw, 27svh), 15rem) / 0.86 var(--face), 'Arial Narrow', sans-serif;
+  font-stretch: var(--wide);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+h2 {
+  color: var(--lit);
+  font-size: clamp(1.3rem, 1rem + 1.3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  span {
+    color: var(--own);
+    letter-spacing: -0.06em;
+  }
+}
+
+.first,
+.more {
+  display: grid;
+  gap: clamp(2.6rem, 5vw, 3.6rem) clamp(2rem, 5vw, 5rem);
+}
+.first {
+  margin-top: clamp(1.4rem, 2.6vw, 2.6rem);
+}
+.more {
+  margin-block: clamp(4.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+}
+.line {
+  max-width: 34ch;
+  color: var(--lit);
+  font-size: clamp(1.1rem, 0.94rem + 0.75vw, 1.5rem);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+.tools {
+  margin-top: 1.1rem;
+  color: var(--own);
+}
+.note {
+  max-width: 44ch;
+  margin-top: 1.1rem;
+  font-size: 0.8438rem;
+}
+figure {
+  a {
+    display: block;
+    width: fit-content;
+    padding: 0.7rem;
+  }
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 82svh;
+  }
+}
+figcaption {
+  margin-top: 0.7rem;
+  padding-inline: 0.7rem;
+  font-size: 0.8125rem;
+}
+
+ol {
+  counter-reset: step;
+  margin-top: 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  max-width: 62ch;
+  padding-block: 0.8rem;
+  color: var(--ink);
+  &::before {
+    content: counter(step);
+    color: var(--own);
+  }
+}
+dl {
+  margin-top: 1.4rem;
+}
+dl > div {
+  max-width: 62ch;
+  padding-block: 0.8rem;
+}
+dt {
+  color: var(--own);
+}
+dd {
+  margin-top: 0.2rem;
+  color: var(--ink);
+}
+
+section > p {
+  max-width: 44ch;
+  margin-top: 1.4rem;
+  color: var(--ink);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.8rem;
+  margin-top: 1.8rem;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9rem;
+    color: var(--lit);
+  }
+  .corners {
+    padding-inline: 1.45rem;
+    background: var(--plate);
+    text-decoration: none;
+    @media (hover: hover) {
+      &:hover {
+        background: var(--plate-up);
+      }
+    }
+  }
+}
+
+/* the steps stand beside the picture that they explain */
+@media (min-width: 62rem) {
+  .first {
+    grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+  }
+  figure {
+    grid-area: 1 / 2 / 3;
+  }
+  .more {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* the title snaps into place in strips, like the name on the home page */
+@media (prefers-reduced-motion: no-preference) {
+  h1 {
+    animation: snap 0.42s steps(1, end);
+  }
+}
+@keyframes snap {
+  0% {
+    transform: translateX(-2.2vw);
+    clip-path: inset(0 -5% 58% -5%);
+  }
+  18% {
+    transform: translateX(1.6vw);
+    clip-path: inset(44% -5% 0 -5%);
+  }
+  36% {
+    transform: translateX(-1vw);
+    clip-path: inset(0 -5% 30% -5%);
+  }
+  54% {
+    transform: translateX(0.8vw);
+    clip-path: inset(22% -5% 0 -5%);
+  }
+  72% {
+    transform: translateX(-0.4vw);
+    clip-path: inset(0 -5% 12% -5%);
+  }
+  90%,
+  100% {
+    transform: none;
+    clip-path: inset(-10%);
+  }
+}

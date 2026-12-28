@@ -1,6 +1,6 @@
 # John Wilfredd Curimo — Portfolio
 
-Personal portfolio site of John Wilfredd Curimo, AI Automation Specialist & Electronics Engineer.
+Personal portfolio site of John Wilfredd Curimo, Workflow and AI Automation Specialist & AI/ML Engineer.
 
 Built with React, Vite, and Tailwind CSS. Deployed to GitHub Pages via GitHub Actions on every push to `main`.
 
@@ -16,6 +16,16 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## Project pages and search engines
+
+Many search engines and AI tools read a page without running its scripts. So every build also writes, from `src/content.ts`:
+
+- the whole text of the site into `index.html`, out of sight as soon as the scripts run
+- a page of its own for each project in [pages/projects.ts](pages/projects.ts), for links in posts and applications
+- `sitemap.xml`, and a few facts in the words of schema.org
+
+To add a project page, copy a block in `pages/projects.ts` and change the words. These pages carry no email address, because they are also linked from Upwork.
 
 ## Style lab
 
