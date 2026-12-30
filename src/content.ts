@@ -11,6 +11,8 @@ export const tidy = (text: string) => text.replaceAll(' · ', '\u00a0· ').repla
 export const EMAIL = 'johnwilfreddcurimo.freelance@gmail.com'
 export const LINKEDIN_URL = 'https://linkedin.com/in/john-wilfredd-curimo'
 export const UPWORK_URL = 'https://www.upwork.com/freelancers/~019045ea45c7cb58d4'
+/** The public Google Calendar booking page. While it is empty, the contact button writes an email instead. */
+export const BOOKING_URL: string = 'https://calendar.app.google/6V8hb9rkyVu9SZiQ9'
 
 /** Sentences of the page that belong to no list. The page shows them, and the build writes them into its readable copy (pages/). */
 export const words = {
@@ -28,6 +30,7 @@ export const words = {
     "CacaousTech is my engineering thesis, built by a team of five. The other four are rebuilds of Codebasics course projects. The briefs and the three ML datasets are the course's; the Q&A assistant uses public CFPB guides in place of the course's articles. The lifecycle structure, analysis, evaluation, serving layer, API, tests and deployment are mine. Self-directed learning projects, not commissioned client work. The live demos sleep when idle and may take a moment to wake.",
   contact: "Let's automate something meaningful together.",
   offer: "I'm available for freelance automation projects and collaborations.",
+  book: 'Book a Free 15-Minute Call',
 }
 
 export type Automation = {
@@ -331,6 +334,8 @@ export const studies: { subject: string; items: Study[] }[] = [
   {
     subject: 'Machine Learning & AI',
     items: [
+      { name: 'AI Engineer for Developers Associate certification', by: 'DataCamp' },
+      { name: 'Associate AI Engineer for Developers track', by: 'DataCamp' },
       { name: 'Machine Learning Specialization', by: 'Stanford Online' },
       { name: 'Classification Methods with ML', by: 'MathWorks' },
       { name: 'Master Machine Learning for Data Science & AI', by: 'CodeBasics' },
@@ -344,7 +349,10 @@ export const studies: { subject: string; items: Study[] }[] = [
   },
   {
     subject: 'Python',
-    items: [{ name: 'Associate Python Developer track', by: 'DataCamp' }],
+    items: [
+      { name: 'Python Developer track', by: 'DataCamp' },
+      { name: 'Associate Python Developer track', by: 'DataCamp' },
+    ],
   },
 ]
 

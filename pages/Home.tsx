@@ -1,4 +1,4 @@
-import { automationItems, EMAIL, entries, LINKEDIN_URL, mlItems, services, stats, steps, UPWORK_URL, words, type Item } from '../src/content'
+import { automationItems, BOOKING_URL, EMAIL, entries, LINKEDIN_URL, mlItems, services, stats, steps, UPWORK_URL, words, type Item } from '../src/content'
 import { toolGroups } from '../src/tools'
 import { projectPages } from './projects'
 
@@ -113,6 +113,11 @@ export function Home({ end }: { end: string }) {
         <h2>{words.contact}</h2>
         <p>{words.offer}</p>
         <ul>
+          {BOOKING_URL && (
+            <li>
+              <a href={BOOKING_URL}>{words.book}</a>
+            </li>
+          )}
           <li>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </li>

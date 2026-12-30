@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { EMAIL, LINKEDIN_URL, UPWORK_URL, words } from '../content'
+import { BOOKING_URL, EMAIL, LINKEDIN_URL, UPWORK_URL, words } from '../content'
 import { sound, touch } from '../lib/sound'
 import { ray, stageOff, useStage } from '../lib/stage'
 import { pointer } from '../lib/ticker'
@@ -120,9 +120,16 @@ export function Contact() {
           <p>
             <Decode text={words.offer} delay={0.3} torch />
           </p>
-          <a className="button button--main corners" href={`mailto:${EMAIL}`} {...touch}>
-            <Decode text="Get in Touch" as="camelCase()" delay={0.5} />
-          </a>
+          {BOOKING_URL ? (
+            <a className="button button--main corners" href={BOOKING_URL} target="_blank" rel="noreferrer" {...touch}>
+              <Decode text={words.book} as="camelCase()" delay={0.5} />
+              <span className="sr-only">, opens in a new tab</span>
+            </a>
+          ) : (
+            <a className="button button--main corners" href={`mailto:${EMAIL}`} {...touch}>
+              <Decode text="Get in Touch" as="camelCase()" delay={0.5} />
+            </a>
+          )}
         </div>
         <div className="ways" role="group" aria-label="Ways to get in touch">
           <button type="button" aria-label="Previous way to get in touch" onClick={() => go(-1)} {...touch}>
