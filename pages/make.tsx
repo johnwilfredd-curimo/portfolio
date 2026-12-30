@@ -4,6 +4,7 @@ import { automationItems, LINKEDIN_URL, services, UPWORK_URL, words } from '../s
 import { find, fontAt, names } from '../src/looks'
 import look from '../src/styles/look.css?raw'
 import pages from '../src/styles/pages.css?raw'
+import chat from './chat.js?raw'
 import { Home } from './Home'
 import css from './page.css?raw'
 import { Project } from './Project'
@@ -43,7 +44,7 @@ function head(index: string) {
 function projectPage(page: ProjectPage, index: string, end: string) {
   const { html, theme, icons, name, tall } = head(index), address = `${SITE}${page.slug}/`, title = `${page.tab} | ${words.name}`
   // the letters of the name on the home page; its own drawing has only those of the name, so then the narrow ones
-  const face = find(names, name)?.[1] ?? find(names, 'narrow')![1]!, letters = [...new Set(page.title.toUpperCase())].join('')
+  const face = find(names, name)?.[1] ?? find(names, 'narrow')![1]!, letters = [...new Set(page.title.toUpperCase() + (page.chat ? '0123456789' : ''))].join('')
   const picture = SITE + automationItems.find((i) => i.name === page.item)!.img.src.replace(/^.*(?=projects\/)/, ''), mark = icons.find((i) => i.includes('svg'))!.match(/href="([^"]*)"/)![1]
   const work = { '@type': 'CreativeWork', '@id': `${address}#work`, url: address, name: page.title, headline: page.tab, description: page.about, image: picture, keywords: page.tools.join(', '), inLanguage: 'en', author: { '@id': john['@id'] }, isPartOf: { '@id': website['@id'] } }
   const trail = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: words.name, item: SITE }, { '@type': 'ListItem', position: 2, name: page.title, item: address }] }
@@ -81,7 +82,7 @@ ${(look + pages + css).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').tri
     ${facts(work, trail, john, website)}
   </head>
   <body>
-    ${write(<Project page={page} mark={mark} end={end} />)}
+    ${write(<Project page={page} mark={mark} end={end} />)}${page.chat ? `\n    <script>\n${chat}</script>` : ''}
   </body>
 </html>
 `

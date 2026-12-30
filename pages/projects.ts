@@ -1,3 +1,5 @@
+import { image, type Image } from '../src/content'
+
 /**
  * The projects that have a page of their own, for a link in an application or a post.
  * To add one, copy a block and change the words. Say only what the build really does: see its screenshot and the facts file.
@@ -20,7 +22,13 @@ export type ProjectPage = {
   hue: string
   /** under the picture */
   caption: string
+  /** more pictures, below the first one */
+  more?: { img: Image; alt: string; caption: string }[]
+  /** the title over the steps, when "What happens" would promise too much */
+  heading?: string
   steps: string[]
+  /** a chat with the running workflow. to: its address in n8n, which only answers this site. asks: examples to click. hint: the line under it */
+  chat?: { to: string; hello: string; asks: string[]; hint: string }
   /** the box about bad days. Leave it out until the build really does what it says */
   care?: { title: string; rows: [what: string, then: string][] }
   note: string
@@ -29,22 +37,43 @@ export type ProjectPage = {
 export const projectPages: ProjectPage[] = [
   {
     slug: 'ai-receptionist',
-    item: 'AI Voice Receptionist',
+    item: 'AI Receptionist',
     title: 'AI Receptionist',
-    tab: 'AI receptionist with n8n and Vapi',
-    about: 'An AI receptionist that answers the call, checks Google Calendar, and books, moves or cancels the visit. A practice build with n8n, Vapi and Airtable.',
-    line: 'It picks up the phone, finds a free time, and books the visit.',
-    tools: ['n8n', 'Vapi', 'Google Calendar', 'Airtable'],
+    tab: 'AI receptionist with n8n: try the chat',
+    about: 'An AI receptionist you can try: it checks Google Calendar, then books, moves or cancels your visit. A practice build with n8n.',
+    line: 'Say when you want to come. It checks the calendar and books the visit.',
+    tools: ['n8n', 'Groq', 'Google Calendar', 'Telegram'],
     hue: '#12c7ae',
-    caption: 'The real workflow in n8n, one color for each part.',
-    steps: [
-      'The caller says when they want to come.',
-      "It checks Google Calendar while they're still on the line.",
-      'Free? It books the time and saves the details in Airtable.',
-      'Plans change? It finds the booking, then moves or cancels it.',
-      'After the call, the result is saved too.',
+    caption: 'The chat: the AI talks, and four tools do the work.',
+    more: [
+      {
+        img: image('n8n-receptionist-calendar', 1245, 613),
+        alt: 'n8n workflow of the calendar part: read the request, look in Google Calendar, decide, then book, move or cancel, and answer',
+        caption: 'The calendar part: rules decide what is free, not the AI.',
+      },
     ],
-    note: 'My own practice build for a clinic scenario, not client work.',
+    steps: [
+      'You write when you want to come.',
+      'Rules check the opening hours and Google Calendar. The AI only does the talking.',
+      'Free? It asks for your name and a yes, then books it.',
+      'Plans change? It finds your visit, then moves or cancels it.',
+    ],
+    chat: {
+      to: 'https://n8n-9zuy.srv1818955.hstgr.cloud/webhook/36effcdb-d996-4f62-befb-e6b01d0dbc53/chat',
+      hello: 'Hi! This is a made-up clinic in Chicago. When would you like to come?',
+      asks: ["What's your next free time?", 'Can I come on Monday at 10?', 'I have a rash. What is it?'],
+      hint: 'Any name works. Visits are deleted every night.',
+    },
+    care: {
+      title: 'If it goes wrong',
+      rows: [
+        ['The time is taken', 'It offers the nearest free times.'],
+        ['A detail is missing', 'It asks for it. Nothing is booked before that.'],
+        ["The calendar doesn't answer", 'Nothing gets booked. The visitor gets a friendly answer, and I get a message in Telegram.'],
+        ['10 AM, but in which time zone?', "Always the clinic's. The calendar shows it right everywhere."],
+      ],
+    },
+    note: 'My own practice build for a made-up clinic, not client work. The calendar part is separate, so a phone agent could use it too.',
   },
   {
     slug: 'lead-enrichment',

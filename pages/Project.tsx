@@ -12,11 +12,53 @@ function Title({ children }: { children: string }) {
   )
 }
 
+/** A chat with the running workflow. The script at the end of the page (chat.js) brings it to life. */
+function Chat({ to, hello, asks, hint }: NonNullable<ProjectPage['chat']>) {
+  return (
+    <section className="chat" data-to={to}>
+      <Title>Try it</Title>
+      <div className="corners">
+        <div className="chat__log" role="log" aria-label="The chat" tabIndex={0}>
+          <p className="it">{hello}</p>
+          <div className="asks">
+            {asks.map((a) => (
+              <button key={a} disabled>
+                {a}
+              </button>
+            ))}
+          </div>
+        </div>
+        <form>
+          <input aria-label="Your message" placeholder="Write a message" maxLength={300} autoComplete="off" enterKeyHint="send" disabled />
+          <button className="corners" disabled>
+            Send
+          </button>
+        </form>
+      </div>
+      <p className="note">{hint}</p>
+      <noscript>
+        <p>The chat needs JavaScript.</p>
+      </noscript>
+    </section>
+  )
+}
+
 /** The body of a project's own page. It stands one folder below the home page. end: "index.html" where no server adds it. */
 export function Project({ page, mark, end }: { page: ProjectPage; mark: string; end: string }) {
   const item = automationItems.find((i) => i.name === page.item)
   if (!item) throw new Error(`pages/projects.ts names "${page.item}", but src/content.ts has no project with that name.`)
-  const home = `../${end}`, picture = item.img.src.replace(/^.*(?=projects\/)/, '../')
+  const home = `../${end}`
+  const pictures = [{ img: item.img, alt: item.alt, caption: page.caption }, ...(page.more ?? [])].map(({ img, alt, caption }, i) => {
+    const src = img.src.replace(/^.*(?=projects\/)/, '../'), first = i === 0 && !page.chat
+    return (
+      <figure key={src}>
+        <a href={src} className="corners" aria-label="The picture in full size">
+          <img src={src} width={img.width} height={img.height} alt={alt} loading={first ? undefined : 'lazy'} fetchPriority={first ? 'high' : undefined} />
+        </a>
+        <figcaption>{caption}</figcaption>
+      </figure>
+    )
+  })
   return (
     <div className="page" style={{ '--hue': page.hue } as CSSProperties}>
       <header>
@@ -36,20 +78,16 @@ export function Project({ page, mark, end }: { page: ProjectPage; mark: string; 
             <p className="tools">{tidy(page.tools.join(' · '))}</p>
             <p className="note">{page.note}</p>
           </div>
-          <figure>
-            <a href={picture} className="corners" aria-label="The picture in full size">
-              <img src={picture} width={item.img.width} height={item.img.height} alt={item.alt} fetchPriority="high" />
-            </a>
-            <figcaption>{page.caption}</figcaption>
-          </figure>
+          {page.chat ? <Chat {...page.chat} /> : pictures}
           <section>
-            <Title>What happens</Title>
+            <Title>{page.heading ?? 'What happens'}</Title>
             <ol>
               {page.steps.map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ol>
           </section>
+          {page.chat && pictures}
         </div>
         <div className="more">
           {page.care && (

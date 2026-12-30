@@ -2,8 +2,8 @@ import type { FigureName } from './stage/figures'
 
 const base = import.meta.env.BASE_URL
 
-type Image = { src: string; width: number; height: number }
-const image = (file: string, width: number, height: number): Image => ({ src: `${base}projects/${file}.webp`, width, height })
+export type Image = { src: string; width: number; height: number }
+export const image = (file: string, width: number, height: number): Image => ({ src: `${base}projects/${file}.webp`, width, height })
 
 /** Keeps a middle dot with the word before it, and a range such as 300-900 or a term such as 30-year on one line. */
 export const tidy = (text: string) => text.replaceAll(' · ', '\u00a0· ').replace(/(\d)-(?=\d|year)/g, '$1\u2011')
@@ -37,6 +37,9 @@ export type Automation = {
   stops: string[]
   img: Image
   desc: string
+  /** for one with a demo */
+  tryThis?: string
+  links?: { label: string; href: string }[]
 }
 
 export type Featured = { name: string; desc: string; subtitle: string; img: Image; alt: string }
@@ -73,11 +76,11 @@ export const stats = [
 
 export const featured: Featured[] = [
   {
-    name: 'AI Voice Receptionist',
-    desc: 'Vapi voice agent integrated with Google Calendar and Airtable to handle call answering and appointment scheduling for a multi-specialty health clinic scenario.',
-    subtitle: 'Vapi Voice Agent · n8n',
-    img: image('n8n-receptionist', 921, 750),
-    alt: 'n8n workflow canvas for the AI voice receptionist with booking, update, and cancel flows',
+    name: 'AI Receptionist',
+    desc: 'An AI receptionist for a made-up clinic. It finds a free time in Google Calendar, then books, moves or cancels the visit. You can try it as a chat. The calendar part is separate, so a phone agent could use it too.',
+    subtitle: 'AI Agent · n8n',
+    img: image('n8n-receptionist-chat', 1229, 733),
+    alt: 'n8n workflow of the chat: a guard, an AI agent with four calendar tools, the answer, and a clean-up every night',
   },
   {
     name: 'Automated Lead Enrichment',
@@ -88,7 +91,7 @@ export const featured: Featured[] = [
   },
   {
     name: 'Asana CRM Lead Management',
-    desc: 'Five stage-based CRM automations: Drive folder creation, escalating follow-ups, weekly quote reminders, welcome emails with PDF attachments, and conditional service-recommendation emails.',
+    desc: 'Five stage-based CRM automations: Drive folder creation, escalating follow-ups, quote reminders, welcome emails with PDF attachments, and conditional service-recommendation emails.',
     subtitle: 'CRM Workflow · Zapier',
     img: image('zapier-asana', 1174, 802),
     alt: 'Zapier workflow automating Asana CRM lead stages',
@@ -99,16 +102,16 @@ export const automations: Automation[] = [
   {
     tool: 'Zapier',
     name: 'AI Content Repurposing',
-    stops: ['Upload', 'Transcript', 'Two blog posts', 'LinkedIn content', 'Google Sheets'],
+    stops: ['New file', 'Transcript', 'Blog posts', 'Facebook page'],
     img: image('zapier-content', 357, 801),
-    desc: 'Turns audio/video uploads into transcripts, two blog posts, and LinkedIn content via the OpenAI API, with filter and path branching plus Google Sheets logging.',
+    desc: 'Turns audio and video files from Google Drive into transcripts and blog posts with AI, and sends them on to a Facebook page, with filter and path branching.',
   },
   {
     tool: 'Zapier',
     name: 'Asana CRM Lead Management',
     stops: ['Lead stage', 'Drive folder', 'Follow-ups', 'Quote reminders', 'Welcome email', 'Recommendations'],
     img: image('zapier-asana', 1174, 802),
-    desc: 'Five stage-based CRM automations: Drive folder creation, escalating follow-ups, weekly quote reminders, welcome emails with PDF attachments, and conditional service-recommendation emails.',
+    desc: 'Five stage-based CRM automations: Drive folder creation, escalating follow-ups, quote reminders, welcome emails with PDF attachments, and conditional service-recommendation emails.',
   },
   {
     tool: 'Zapier',
@@ -120,16 +123,16 @@ export const automations: Automation[] = [
   {
     tool: 'Make',
     name: 'Xero Transactions Export',
-    stops: ['Asana task done', 'Xero', 'CSV report', 'Attached to the task'],
+    stops: ['Asana task done', 'Xero', 'CSV file', 'Attached to the task'],
     img: image('make-xero', 1400, 358),
-    desc: 'Asana task completion triggers Xero API retrieval of a full year of transaction data, formatted into a report-matching CSV and attached to the completed task.',
+    desc: 'A finished task in Asana gets a full year of bank transactions from the Xero API, attached as a CSV file.',
   },
   {
     tool: 'Make',
     name: 'AI Gmail Attachment Sorter',
     stops: ['Attachment', 'AI review', 'New filename', 'Google Drive', 'Google Sheets'],
     img: image('make-gmail', 1400, 392),
-    desc: 'AI reviews PDF, DOCX, XLSX, and CSV attachments, generates descriptive filenames, uploads renamed files to Google Drive, and logs results in Google Sheets.',
+    desc: 'AI reads email attachments, gives them descriptive filenames, uploads the renamed files to Google Drive, and logs the results in Google Sheets.',
   },
   {
     tool: 'n8n',
@@ -140,10 +143,12 @@ export const automations: Automation[] = [
   },
   {
     tool: 'n8n',
-    name: 'AI Voice Receptionist',
-    stops: ['Phone call', 'Vapi voice agent', 'Google Calendar', 'Airtable'],
-    img: image('n8n-receptionist', 921, 750),
-    desc: 'Vapi voice agent integrated with Google Calendar and Airtable to handle call answering and appointment scheduling for a multi-specialty health clinic scenario.',
+    name: 'AI Receptionist',
+    stops: ['Message', 'AI agent', 'Booking rules', 'Google Calendar'],
+    img: image('n8n-receptionist-chat', 1229, 733),
+    desc: 'An AI receptionist for a made-up clinic. It finds a free time in Google Calendar, then books, moves or cancels the visit. You can try it as a chat. The calendar part is separate, so a phone agent could use it too.',
+    tryThis: 'Ask for Monday at 10. That time is taken on purpose, so it has to find you another one.',
+    links: [{ label: 'Try the chat', href: `${base}ai-receptionist/${base.startsWith('.') ? 'index.html' : ''}` }],
   },
   {
     tool: 'n8n',
@@ -400,7 +405,7 @@ const automationFigures: Record<string, FigureName> = {
   'Xero Transactions Export': 'ledger',
   'AI Gmail Attachment Sorter': 'sorter',
   'ASMR Video Creator': 'slices',
-  'AI Voice Receptionist': 'receptionist',
+  'AI Receptionist': 'receptionist',
   'Sales Data Pipeline': 'fifty',
   'API Integration Pipeline': 'merge',
   'Order Webhook Processing System': 'gate',
@@ -424,7 +429,8 @@ export const automationItems: Item[] = [
     summary: [p.desc],
     run: known?.stops,
     stack: (p.subtitle || known?.tool || '').split(' · '),
-    links: [],
+    tryThis: known?.tryThis,
+    links: known?.links ?? [],
     img: p.img,
     alt: p.alt,
     group: 'work' as const,
